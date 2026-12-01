@@ -1,0 +1,234 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+% Wybór motywu i koloru
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Informacje tytułowe
+\title[Fizyka - Podstawy i Zastosowania]{Fascynujący Świat Fizyki}
+\subtitle{Od mechaniki klasycznej do fizyki kwantowej}
+\author{Prezentacja Projektowa}
+\date{\today}
+
+\begin{document}
+
+% SLAJD 1: Tytułowy 
+{
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{Fizyka1.jpg}}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{date}{fg=white}
+\begin{frame}
+    \titlepage
+\end{frame}
+}
+% SLAJD 2: Spis treści
+{
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{Tresc}}
+\begin{frame}[plain]
+    \frametitle{\textcolor{white}{Spis treści}}
+    \vspace{0.3cm}
+    \begin{block}{}
+        \tableofcontents
+    \end{block}
+\end{frame}
+}
+
+\section{Mechanika Klasyczna}
+
+% SLAJD 3: Wstęp do Mechaniki 
+\begin{frame}
+    \frametitle{Wstęp do Mechaniki}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \begin{block}{Definicja}
+                Mechanika klasyczna to dział fizyki zajmujący się badaniem ruchu ciał pod wpływem sił oraz warunków ich równowagi.
+            \end{block}
+            \vspace{0.2cm}
+            Główne działy:
+            \begin{itemize}
+                \item Kinematyka (opis ruchu)
+                \item Dynamika (przyczyny ruchu)
+                \item Statyka (równowaga ciał)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{newton_cradle_clean.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% SLAJD 4: Zasady Dynamiki Newtona 
+\begin{frame}
+    \frametitle{Zasady Dynamiki Newtona}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            Trzy zasady Izaaka Newtona:
+            \begin{enumerate}
+                \item Zasada bezwładności
+                \item Zasada dynamiki ($F = m \cdot a$)
+                \item Zasada akcji i reakcji
+            \end{enumerate}
+            \vspace{0.2cm}
+            \begin{alertblock}{Ograniczenia}
+                Zawodzą dla prędkości bliskich $c$ oraz w skali subatomowej.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{forces_diagram.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Termodynamika}
+
+% SLAJD 5: Podstawy Termodynamiki (2 колонки)
+\begin{frame}
+    \frametitle{Podstawy Termodynamiki}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            I zasada termodynamiki:
+            \[ \Delta U = Q + W \]
+            gdzie $\Delta U$ to zmiana energii wewnętrznej, $Q$ -- ciepło, $W$ -- praca.
+            
+            \vspace{0.2cm}
+            \begin{exampleblock}{Przykład}
+                Dostarczamy $Q = 150\text{ J}$, układ wykonuje pracę $W = -50\text{ J}$. 
+                $$\Delta U = 150 - 50 = 100\text{ J}$$
+            \end{exampleblock}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{thermodynamics_piston.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Optyka i Fale}
+
+% SLAJD 6: Optyka Geometryczna (2 колонки)
+\begin{frame}
+    \frametitle{Optyka Geometryczna}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            Podstawowe zjawiska optyczne:
+            \begin{itemize}
+                \item Odbicie światła ($\alpha = \beta$)
+                \item Załamanie światła (Prawo Snella)
+                \item Rozszczepienie w pryzmacie
+                \item Całkowite wewnętrzne odbicie
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{fizyka_obrazek.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Fizyka Kwantowa i Nowoczesna}
+
+% SLAJD 7: Wstęp do Fizyki Kwantowej (Отличные 2 колонки)
+\begin{frame}
+    \frametitle{Wstęp do Fizyki Kwantowej}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Mechanika Klasyczna}
+                \begin{itemize}
+                    \item Deterministyczna
+                    \item Ściśle określona pozycja i pęd
+                    \item Ciągła zmiana energii
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Mechanika Kwantowa}
+                \begin{itemize}
+                    \item Probabilistyczna
+                    \item Dualizm falowo-korpuskularny ($\lambda = \frac{h}{p}$)
+                    \item Dyskretne poziomy energii
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.2cm}
+    \begin{block}{Równanie Schrödingera}
+        \[ i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r},t) = \left( -\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r},t) \right) \Psi(\mathbf{r},t) \]
+    \end{block}
+\end{frame}
+
+% SLAJD 8: Szczególna Teoria Względności (2 колонки)
+\begin{frame}
+    \frametitle{Szczególna Teoria Względności}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            Opiera się na postulacie stałości prędkości światła ($c \approx 3 \cdot 10^8\text{ m/s}$).
+            
+            \vspace{0.2cm}
+            Słynne równanie Einsteina:
+            \[ E = m c^2 \]
+            
+            Faktor Lorentza:
+            \[ \gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} \]
+            
+            \begin{alertblock}{Konsekwencje}
+                Dylatacja czasu ($\Delta t' = \gamma \Delta t$) oraz skrócenie długości.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{lorentz_factor_plot.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Zastosowania Praktyczne}
+
+% SLAJD 9: Chłodzenie PV (2 колонки)
+\begin{frame}
+    \frametitle{Fizyka w Inżynierii: Chłodzenie PV}
+    \begin{columns}
+        \begin{column}{0.52\textwidth}
+            \begin{exampleblock}{Pasywne Chłodzenie (PCM)}
+                Materiały zmiennofazowe (PCM) montowane на тыльной стороне модуля absorbują ciepło ($Q = m \cdot L_f$):
+                \begin{enumerate}
+                    \item Stabilizacja temperatury $T_{\text{cell}}$.
+                    \item Ограничение спада КПД:
+                    \[ \eta(T) = \eta_{\text{ref}} [1 - \beta (T_{\text{cell}} - T_{\text{ref}})] \]
+                    \item Повышение срока службы.
+                \end{enumerate}
+            \end{exampleblock}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{pv_pcm_scheme.jpg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% SLAJD 10: Podsumowanie (Чистый финальный слайд)
+\begin{frame}[plain]
+    \frametitle{Podsumowanie}
+    \begin{block}{Wnioski końcowe}
+        Fizyka jest nauką uniwersalną, pozwalającą zrozumieć wszechświat w każdej skali -- od cząstek subatomowych po gigantyczne galaktyki.
+    \end{block}
+    
+    \vspace{0.8cm}
+    \centering
+    \Large \textbf{Dziękuję za uwagę!}
+    
+    \vspace{0.4cm}
+    \normalsize
+    Czy są jakieś pytania?
+\end{frame}
+
+\end{document}
