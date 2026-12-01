@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+
+\geometry{margin=18mm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Mechanika --- Lista nr 4 (Rozwiązania)}
+\lhead{Fizyka, Astronomia, I rok}
+\cfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries\color{blue!60!black}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\newtcolorbox{tresc}{
+    colback=gray!8,
+    colframe=gray!45,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fontupper=\small
+}
+
+\newtcolorbox{teoria}{
+    colback=blue!4,
+    colframe=blue!35,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fontupper=\small
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Mechanika -- Lista nr 4}} \\[4pt]
+    {\large Treści zadań, teoria, wzory i kompletne rozwiązania} \\[2pt]
+    \textit{Fizyka, Astronomia, I rok, semestr zimowy 2026/2027}
+\end{center}
+
+% ==================== ZADANIE 1 ====================
+\section*{Zadanie 1}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_01_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Po rzece płynie łódka ze stałą względem wody prędkością $v_y$, prostopadłą do kierunku prądu. Woda w rzece płynie wszędzie równolegle do brzegów, a jej prędkość zależy od odległości od brzegów i dana jest wzorem:
+\[
+    v_x = v_0 \sin\left(\frac{\pi y}{L}\right)
+\]
+gdzie $v_0$ i $L$ są stałymi ($L$ -- szerokość rzeki). Znaleźć: a) prędkość łódki względem nieruchomych brzegów, b) tor łódki, c) dryf po przepłynięciu rzeki.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Zgodnie z klasycznym prawem składania prędkości (transformacją Galileusza) prędkość wypadkowa łódki względem brzegu jest sumą wektorową prędkości łódki względem wody i prędkości nurtu rzeki:
+\[
+    \vec{v} = \vec{v}_{\text{wzg}} + \vec{v}_{\text{nurt}} = [v_x, v_y], \qquad v = \sqrt{v_x^2 + v_y^2}
+\]
+Równanie toru $x(y)$ wyznaczamy eliminując czas z równań ruchu $\frac{dx}{dt} = v_x$ oraz $\frac{dy}{dt} = v_y$, czyli całkując równanie $\frac{dx}{dy} = \frac{v_x}{v_y}$. Dryf (zniesienie) to przemieszczenie wzdłuż osi $x$ po osiągnięciu drugiego brzegu ($y = L$).
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Prędkość łódki względem brzegów:}
+    \[
+        v(y) = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 \sin^2\left(\frac{\pi y}{L}\right) + v_y^2}
+    \]
+    Ponieważ $v_y = \text{const}$, mamy $y(t) = v_y t$, więc w funkcji czasu:
+    \[
+        v(t) = \sqrt{v_0^2 \sin^2\left(\frac{\pi v_y t}{L}\right) + v_y^2}
+    \]
+
+    \item \textbf{Tor łódki $x(y)$:}
+    \[
+        \frac{dx}{dy} = \frac{v_x}{v_y} = \frac{v_0}{v_y} \sin\left(\frac{\pi y}{L}\right)
+    \]
+    Całkując przy warunku początkowym $x(0) = 0$:
+    \[
+        x(y) = \int_0^y \frac{v_0}{v_y} \sin\left(\frac{\pi y'}{L}\right) dy' = \frac{v_0 L}{\pi v_y} \left[ -\cos\left(\frac{\pi y'}{L}\right) \right]_0^y = \frac{v_0 L}{\pi v_y} \left(1 - \cos\left(\frac{\pi y}{L}\right)\right)
+    \]
+
+    \item \textbf{Dryf po przepłynięciu rzeki ($y = L$):}
+    \[
+        \Delta x = x(L) = \frac{v_0 L}{\pi v_y} (1 - \cos\pi) = \frac{2 v_0 L}{\pi v_y}
+    \]
+\end{enumerate}
+
+\newpage
+
+% ==================== ZADANIE 2 ====================
+\section*{Zadanie 2}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_02_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Cząstka porusza się z przyspieszeniem $\vec{a}(t) = 2t^2\hat{i} + 3\sin(t)\hat{j} - 3e^{-t}\hat{k}$. W chwili $t=0$ znajdowała się w punkcie $\vec{r}_0 = (1, 0, -1)\,\text{m}$ i miała prędkość $\vec{v}_0 = (1, 0, -1)\,\text{m/s}$. Znajdź wektor prędkości i położenia cząstki w dowolnej chwili czasu.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Zadanie odwrotne kinematyki polega na wyznaczeniu prędkości i położenia ze znanego przyspieszenia $\vec{a}(t)$ poprzez dwukrotne całkowanie po czasie z uwzględnieniem warunków początkowych $\vec{v}(0) = \vec{v}_0$ oraz $\vec{r}(0) = \vec{r}_0$:
+\[
+    \vec{v}(t) = \vec{v}_0 + \int_0^t \vec{a}(\tau)\,d\tau, \qquad \vec{r}(t) = \vec{r}_0 + \int_0^t \vec{v}(\tau)\,d\tau
+\]
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Obliczamy składowe wektora prędkości $\vec{v}(t)$:
+\begin{align*}
+    v_x(t) &= 1 + \int_0^t 2\tau^2\,d\tau = 1 + \frac{2}{3}t^3 \\
+    v_y(t) &= 0 + \int_0^t 3\sin(\tau)\,d\tau = 3\big[-\cos(\tau)\big]_0^t = 3(1 - \cos t) \\
+    v_z(t) &= -1 + \int_0^t (-3e^{-\tau})\,d\tau = -1 + 3\big[e^{-\tau}\big]_0^t = 3e^{-t} - 4
+\end{align*}
+Zatem:
+\[
+    \vec{v}(t) = \left(1 + \frac{2}{3}t^3\right)\hat{i} + 3(1 - \cos t)\hat{j} + (3e^{-t} - 4)\hat{k}\;\left[\frac{\text{m}}{\text{s}}\right]
+\]
+Całkujemy ponownie, aby otrzymać wektor położenia $\vec{r}(t)$:
+\begin{align*}
+    x(t) &= 1 + \int_0^t \left(1 + \frac{2}{3}\tau^3\right)d\tau = 1 + t + \frac{1}{6}t^4 \\
+    y(t) &= 0 + \int_0^t 3(1 - \cos \tau)\,d\tau = 3(t - \sin t) \\
+    z(t) &= -1 + \int_0^t (3e^{-\tau} - 4)\,d\tau = -1 + \big[-3e^{-\tau} - 4\tau\big]_0^t = 2 - 4t - 3e^{-t}
+\end{align*}
+Ostatecznie:
+\[
+    \vec{r}(t) = \left(1 + t + \frac{1}{6}t^4\right)\hat{i} + 3(t - \sin t)\hat{j} + (2 - 4t - 3e^{-t})\hat{k}\;[\text{m}]
+\]
+
+\newpage
+
+% ==================== ZADANIE 3 ====================
+\section*{Zadanie 3}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_03_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Na brzegu szczeliny o gładkich doskonale sprężystych ścianach odległych od siebie o $x_0$ wystrzelono małą kulkę z prędkością $\vec{v}_{0x}$ w kierunku poziomym. Kulka wpada do szczeliny i odbija się od jej ścian. W jakich odległościach $\Delta y$ będą się znajdować punkty kolejnych odbić kulki od prawej ściany szczeliny?
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Zgodnie z zasadą niezależności ruchów (superpozycji) ruch kulki rozkładamy na:
+\begin{itemize}[noitemsep, topsep=2pt]
+    \item \textbf{Ruch poziomy:} zderzenia z gładkimi, sprężystymi ścianami zmieniają jedynie zwrot prędkości poziomej, nie zmieniając jej wartości ($|v_x| = v_{0x} = \text{const}$). Czas przebycia drogi $s_x$ wynosi $t = \frac{s_x}{v_{0x}}$.
+    \item \textbf{Ruch pionowy:} spadek swobodny z prędkością początkową $v_{0y} = 0$, dla którego głębokość opadania dana jest wzorem $y(t) = \frac{1}{2}gt^2$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Czas jednokrotnego przelotu przez szerokość szczeliny wynosi $t_0 = \frac{x_0}{v_{0x}}$. Pierwsze uderzenie w prawą ścianę następuje po przebyciu drogi $x_0$, a każde kolejne po przebyciu drogi $2x_0$ (tam i z powrotem). Zatem $n$-te odbicie od prawej ściany ($n = 1, 2, 3, \dots$) zachodzi w chwili:
+\[
+    t_n = (2n - 1)t_0 = \frac{(2n - 1)x_0}{v_{0x}}
+\]
+Głębokość $n$-tego odbicia od prawej ściany wynosi:
+\[
+    y_n = \frac{1}{2}g t_n^2 = \frac{g x_0^2}{2 v_{0x}^2} (2n - 1)^2
+\]
+Odległość $\Delta y_n$ pomiędzy $n$-tym oraz $(n+1)$-szym punktem odbicia od prawej ściany:
+\[
+    \Delta y_n = y_{n+1} - y_n = \frac{g x_0^2}{2 v_{0x}^2} \left[ (2n + 1)^2 - (2n - 1)^2 \right] = \frac{g x_0^2}{2 v_{0x}^2} \cdot 8n = \frac{4n g x_0^2}{v_{0x}^2} \quad (n = 1, 2, 3, \dots)
+\]
+
+\newpage
+
+% ==================== ZADANIE 4 ====================
+\section*{Zadanie 4}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_04_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Piłka stacza się ze schodów z prędkością początkową skierowaną poziomo równą $8\,\text{m/s}$. Stopnie mają wysokość $20\,\text{cm}$ i szerokość $20\,\text{cm}$. W który stopień uderzy piłka?
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Rzut poziomy w polu grawitacyjnym (oś $y$ skierowana pionowo w dół):
+\[
+    x(t) = v_0 t, \qquad y(t) = \frac{1}{2}gt^2 \implies \text{równanie toru: } y(x) = \frac{g x^2}{2 v_0^2}
+\]
+Krawędzie stopni o wysokości $h$ i szerokości $d$ leżą na prostej $y = \frac{h}{d}x$. Piłka uderzy w $n$-ty stopień, gdy parabola toru przetnie linię krawędzi stopni na przedziale $(n-1)d < x \le nd$, co daje warunek $n = \left\lceil \frac{x}{d} \right\rceil$.
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Dla $h = d = 0{,}2\,\text{m}$ linia łącząca krawędzie stopni ma równanie $y = x$. Szukamy punktu przecięcia toru z tą prostą ($x > 0$):
+\[
+    \frac{g x^2}{2 v_0^2} = x \implies x = \frac{2 v_0^2}{g}
+\]
+Dla $v_0 = 8\,\text{m/s}$ i $g = 9{,}81\,\text{m/s}^2$:
+\[
+    x = \frac{2 \cdot 8^2}{9{,}81} = \frac{128}{9{,}81} \approx 13{,}05\,\text{m}
+\]
+Numer stopnia wynosi:
+\[
+    n = \left\lceil \frac{x}{d} \right\rceil = \left\lceil \frac{13{,}05}{0{,}2} \right\rceil = \lceil 65{,}24 \rceil = 66
+\]
+Piłka uderzy w \textbf{66. stopień} (przy przyjęciu $g = 10\,\text{m/s}^2$ piłka trafia dokładnie w krawędź 64. stopnia: $x = 12{,}8\,\text{m}$).
+
+\newpage
+
+% ==================== ZADANIE 5 ====================
+\section*{Zadanie 5}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_05_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Punkt materialny porusza się po krzywej, dla której przebyta droga zadana jest wzorem $s(t) = s_0 \exp(ct)$, gdzie $s_0$ i $c$ są stałymi. Wiedząc, że wektor przyspieszenia $\vec{a}$ tworzy stały kąt $\varphi$ ze styczną do toru, znajdź: a) prędkość $v$, b) przyspieszenie styczne $a_s$, c) przyspieszenie normalne $a_n$, d) promień krzywizny toru jako funkcję długości łuku krzywej $s$.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+W opisie naturalnym ruchu krzywoliniowego przyspieszenie całkowite rozkłada się na składową styczną (odpowiadającą za zmianę wartości prędkości) i normalną (odpowiadającą za zmianę kierunku prędkości):
+\[
+    v = \frac{ds}{dt}, \qquad a_s = \frac{dv}{dt} = \frac{d^2s}{dt^2}, \qquad a_n = \frac{v^2}{\rho}, \qquad \tan\varphi = \frac{a_n}{a_s}
+\]
+gdzie $\rho$ oznacza promień krzywizny toru w danym punkcie, a $\varphi$ kąt między $\vec{a}$ i wektorem stycznym.
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Prędkość $v(t)$:}
+    \[
+        v(t) = \frac{ds}{dt} = s_0 c e^{ct} = c s(t)
+    \]
+
+    \item \textbf{Przyspieszenie styczne $a_s(t)$:}
+    \[
+        a_s(t) = \frac{dv}{dt} = s_0 c^2 e^{ct} = c^2 s(t)
+    \]
+
+    \item \textbf{Przyspieszenie normalne $a_n(t)$:}
+    \[
+        a_n(t) = a_s \tan\varphi = s_0 c^2 e^{ct} \tan\varphi = c^2 s \tan\varphi
+    \]
+
+    \item \textbf{Promień krzywizny toru $\rho(s)$:}
+    \[
+        \rho(s) = \frac{v^2}{a_n} = \frac{(c s)^2}{c^2 s \tan\varphi} = \frac{s}{\tan\varphi} = s\cot\varphi
+    \]
+\end{enumerate}
+
+\newpage
+
+% ==================== ZADANIE 6 ====================
+\section*{Zadanie 6}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_06_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Tarcza kołowa o promieniu $R = 0{,}4\,\text{m}$ obracająca się ruchem jednostajnie przyspieszonym osiągnęła po $4$ minutach od chwili rozpoczęcia ruchu $1200\,\text{obr/min}$. Obliczyć końcową prędkość kątową, przyspieszenie kątowe, całkowitą liczbę obrotów wykonanych w tym czasie przez tarczę oraz określić prędkość punktu leżącego na obwodzie tarczy po upływie $4$ minut od początku ruchu.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Kinematyka ruchu obrotowego jednostajnie przyspieszonego ($\varepsilon = \text{const}$, $\omega_0 = 0$):
+\[
+    \omega_k = 2\pi f_k, \qquad \varepsilon = \frac{\omega_k - \omega_0}{t}, \qquad \Delta\varphi = \omega_0 t + \frac{1}{2}\varepsilon t^2, \qquad N = \frac{\Delta\varphi}{2\pi}, \qquad v = \omega R
+\]
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Dane: $R = 0{,}4\,\text{m}$, $t = 4\,\text{min} = 240\,\text{s}$, $f_k = 1200\,\text{obr/min} = 20\,\text{obr/s}$.
+\begin{itemize}
+    \item \textbf{Końcowa prędkość kątowa:} $\omega_k = 2\pi f_k = 2\pi \cdot 20 = 40\pi\,\frac{\text{rad}}{\text{s}} \approx 125{,}66\,\frac{\text{rad}}{\text{s}}$.
+    \item \textbf{Przyspieszenie kątowe:} $\varepsilon = \frac{\omega_k}{t} = \frac{40\pi}{240} = \frac{\pi}{6}\,\frac{\text{rad}}{\text{s}^2} \approx 0{,}524\,\frac{\text{rad}}{\text{s}^2}$.
+    \item \textbf{Całkowita liczba obrotów:} $\Delta\varphi = \frac{1}{2}\varepsilon t^2 = \frac{1}{2}\cdot\frac{\pi}{6}\cdot 240^2 = 4800\pi\,\text{rad} \implies N = \frac{4800\pi}{2\pi} = 2400\,\text{obrotów}$.
+    \item \textbf{Prędkość liniowa na obwodzie:} $v_k = \omega_k R = 40\pi \cdot 0{,}4 = 16\pi\,\frac{\text{m}}{\text{s}} \approx 50{,}27\,\frac{\text{m}}{\text{s}}$.
+\end{itemize}
+
+\newpage
+
+% ==================== ZADANIE 7 ====================
+\section*{Zadanie 7}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_07_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Tarcza obraca się dokoła nieruchomej osi, przy czym na skutek oporów ruchu jej opóźnienie kątowe jest proporcjonalne do chwilowej prędkości kątowej $\omega$, a współczynnik proporcjonalności wynosi $k$. Prędkość początkowa tarczy wynosiła $\omega_0$. Ułożyć równanie ruchu tarczy.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Równanie ruchu obrotowego $\varphi(t)$ znajdujemy z definicji przyspieszenia kątowego oraz prędkości kątowej:
+\[
+    \varepsilon = \frac{d\omega}{dt} = -k\omega, \qquad \omega(t) = \frac{d\varphi}{dt} \implies \varphi(t) = \varphi_0 + \int_0^t \omega(\tau)\,d\tau
+\]
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Rozdzielamy zmienne w równaniu $\frac{d\omega}{dt} = -k\omega$ i całkujemy od $0$ do $t$:
+\[
+    \int_{\omega_0}^{\omega} \frac{d\omega'}{\omega'} = -k \int_0^t d\tau \implies \ln\left(\frac{\omega}{\omega_0}\right) = -kt \implies \omega(t) = \omega_0 e^{-kt}
+\]
+Całkując $\omega(t)$ przy warunku początkowym $\varphi(0) = 0$, otrzymujemy równanie ruchu tarczy:
+\[
+    \varphi(t) = \int_0^t \omega_0 e^{-k\tau}\,d\tau = \frac{\omega_0}{k}\left(1 - e^{-kt}\right)
+\]
+
+\newpage
+
+% ==================== ZADANIE 8 ====================
+\section*{Zadanie 8}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_08_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Mała kulka o masie $m$ porusza się ze stałą szybkością $v_0$ po poziomym okręgu wewnątrz gładkiej czaszy kulistej o promieniu $R$. Określ promień $r$ tego okręgu oraz nacisk, jaki wywiera kulka na wewnętrzną powierzchnię czaszy.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Kulka porusza się po okręgu o promieniu $r = R\sin\alpha$ (gdzie $\alpha$ jest kątem między pionem a promieniem wodzącym kulki). Wypadkowa siły ciężkości $m\vec{g}$ i siły reakcji czaszy $\vec{N}$ pełni rolę siły dośrodkowej $F_d = \frac{mv_0^2}{r}$:
+\[
+    \begin{cases}
+        N\cos\alpha = mg \\
+        N\sin\alpha = \dfrac{mv_0^2}{R\sin\alpha}
+    \end{cases}
+\]
+Zgodnie z III zasadą dynamiki Newtona siła nacisku kulki na czaszę ma wartość równą sile reakcji $N$.
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Z pierwszego równania $N = \frac{mg}{\cos\alpha}$. Podstawiając do drugiego i korzystając z jedynki trygonometrycznej $\sin^2\alpha = 1 - \cos^2\alpha$:
+\[
+    mg\frac{\sin^2\alpha}{\cos\alpha} = \frac{mv_0^2}{R} \implies \cos^2\alpha + \frac{v_0^2}{gR}\cos\alpha - 1 = 0
+\]
+Wybieramy dodatni pierwiastek równania kwadratowego ($\alpha < 90^\circ$):
+\[
+    \cos\alpha = \frac{\sqrt{v_0^4 + 4g^2R^2} - v_0^2}{2gR}
+\]
+\begin{itemize}
+    \item \textbf{Nacisk na powierzchnię czaszy:}
+    \[
+        N = \frac{mg}{\cos\alpha} = \frac{2mg^2 R}{\sqrt{v_0^4 + 4g^2R^2} - v_0^2} = \frac{m\left(\sqrt{v_0^4 + 4g^2R^2} + v_0^2\right)}{2R}
+    \]
+    \item \textbf{Promień okręgu $r$:}
+    \[
+        r = R\sin\alpha = R\sqrt{1 - \cos^2\alpha} = \sqrt{\frac{v_0^2\left(\sqrt{v_0^4 + 4g^2R^2} - v_0^2\right)}{2g^2}}
+    \]
+\end{itemize}
+
+\newpage
+
+% ==================== ZADANIE 9 ====================
+\section*{Zadanie 9}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_09_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Z wierzchołka $A$ gładkiej półkuli o promieniu $R$ zsuwa się punkt materialny o masie $m$. Znaleźć kąt $\alpha$ określający położenie punktu, w którym punkt materialny oderwie się od powierzchni kuli.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Brak tarcia pozwala zastosować zasadę zachowania energii mechanicznej (obniżenie wysokości wynosi $\Delta h = R(1 - \cos\alpha)$) oraz II zasadę dynamiki w kierunku radialnym:
+\[
+    mgR(1 - \cos\alpha) = \frac{1}{2}mv^2, \qquad mg\cos\alpha - N = \frac{mv^2}{R}
+\]
+Warunkiem oderwania się ciała od powierzchni jest zanik siły reakcji podłoża: $N = 0$.
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Z zasady zachowania energii otrzymujemy $v^2 = 2gR(1 - \cos\alpha)$. Podstawiając $v^2$ oraz warunek oderwania $N = 0$ do równania dynamiki:
+\[
+    mg\cos\alpha = \frac{m \cdot 2gR(1 - \cos\alpha)}{R} \implies \cos\alpha = 2 - 2\cos\alpha \implies 3\cos\alpha = 2
+\]
+Stąd szukany kąt oderwania wynosi:
+\[
+    \cos\alpha = \frac{2}{3} \implies \alpha = \arccos\left(\frac{2}{3}\right) \approx 48{,}19^\circ
+\]
+
+\newpage
+
+% ==================== ZADANIE 10 ====================
+\section*{Zadanie 10}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_10_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Na końcach doskonale wiotkiej, nierozciągliwej i nieważkiej linki, przerzuconej przez gładki kołek, zawieszono dwa ciała o masach $m_1$ i $m_2$, przy czym w położeniu początkowym ciało o masie $m_1$ znajdowało się na wysokości $h$ nad płaszczyzną $AB$. Przyjmując, że $m_1 > m_2$, obliczyć, po jakim czasie i z jaką prędkością ciało o masie $m_1$ opadnie na tę płaszczyznę.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Maszyna Atwooda z nieważką linką i gładkim bloczkiem: wartości przyspieszeń obu mas są równe ($a_1 = a_2 = a$), a naciąg linki po obu stronach jest jednakowy ($T_1 = T_2 = T$).
+\[
+    \begin{cases}
+        m_1 g - T = m_1 a \\
+        T - m_2 g = m_2 a
+    \end{cases}
+    \qquad \text{Kinematyka dla } v_0 = 0:\quad h = \frac{1}{2}at^2, \quad v = at
+\]
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Dodając równania ruchu stronami, wyznaczamy przyspieszenie układu:
+\[
+    (m_1 - m_2)g = (m_1 + m_2)a \implies a = g\frac{m_1 - m_2}{m_1 + m_2}
+\]
+Podstawiając przyspieszenie do wzorów kinematycznych:
+\begin{itemize}
+    \item \textbf{Czas opadania:} $t = \sqrt{\dfrac{2h}{a}} = \sqrt{\dfrac{2h(m_1 + m_2)}{g(m_1 - m_2)}}$
+    \item \textbf{Prędkość końcowa:} $v = at = \sqrt{2ah} = \sqrt{\dfrac{2gh(m_1 - m_2)}{m_1 + m_2}}$
+\end{itemize}
+
+\newpage
+
+% ==================== ZADANIE 11 ====================
+\section*{Zadanie 11}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_11_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Znaleźć wzory na przyspieszenie i prędkość wózka poddanego działaniu stałej poziomej siły $F$. Wózek naładowany jest piaskiem, który wysypuje się przez otwór w dnie. W ciągu $1\,\text{s}$ wysypuje się $\Delta m$ piasku; w chwili $t=0$ prędkość wózka była równa zeru, a masa piasku i wózka razem wynosiła $M$.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Dynamika ciała o zmiennej masie opisana jest równaniem Mieszczerskiego:
+\[
+    m(t)\frac{d\vec{v}}{dt} = \vec{F}_{\text{zew}} + \vec{u}_{\text{wzgl}}\frac{dm}{dt}
+\]
+Ponieważ piasek wysypuje się pionowo przez otwór w dnie, w kierunku poziomym nie ma prędkości względnej względem wózka ($u_{\text{wzgl},x} = 0$). Masa układu maleje liniowo: $m(t) = M - \Delta m \cdot t$.
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Z równania Mieszczerskiego w kierunku poziomym mamy $(M - \Delta m \cdot t)\frac{dv}{dt} = F$.
+\begin{itemize}
+    \item \textbf{Przyspieszenie wózka:}
+    \[
+        a(t) = \frac{F}{M - \Delta m \cdot t} \quad \left(\text{dla } t < \frac{M}{\Delta m}\right)
+    \]
+    \item \textbf{Prędkość wózka:}
+    \[
+        v(t) = \int_0^t \frac{F}{M - \Delta m \cdot \tau}\,d\tau = \left[ -\frac{F}{\Delta m}\ln(M - \Delta m \cdot \tau) \right]_0^t = \frac{F}{\Delta m}\ln\left(\frac{M}{M - \Delta m \cdot t}\right)
+    \]
+\end{itemize}
+
+\newpage
+
+% ==================== ZADANIE 12 ====================
+\section*{Zadanie 12}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_12_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Na poziomej tarczy obracającej się wokół pionowej osi znajduje się pionowy pręt w odległości $r = 11\,\text{cm}$ od osi. Do końca pręta przywiązana jest nitka długości $l = 80\,\text{cm}$ z kulką na końcu. Oblicz prędkość kątową tarczy, gdy nitka z kulką odchyla się od pionu o kąt $\alpha = 60^\circ$.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+Wahadło stożkowe zamocowane mimośrodowo: kulka zatacza okrąg o promieniu $R_{\text{okr}} = r + l\sin\alpha$. W nieinercjalnym układzie odniesienia związanym z tarczą siła bezwładności $F_{\text{od}} = m\omega^2 R_{\text{okr}}$ oraz ciężar $mg$ równoważą składowe siły naciągu nitki $N$:
+\[
+    \begin{cases}
+        N\cos\alpha = mg \\
+        N\sin\alpha = m\omega^2(r + l\sin\alpha)
+    \end{cases}
+    \implies \tan\alpha = \frac{\omega^2(r + l\sin\alpha)}{g}
+\]
+\end{teoria}
+
+\textbf{Rozwiązanie:} \\
+Wyznaczamy prędkość kątową $\omega$:
+\[
+    \omega = \sqrt{\frac{g\tan\alpha}{r + l\sin\alpha}}
+\]
+Podstawiając $r = 0{,}11\,\text{m}$, $l = 0{,}80\,\text{m}$, $\alpha = 60^\circ$ oraz $g = 9{,}81\,\text{m/s}^2$:
+\[
+    \omega = \sqrt{\frac{9{,}81 \cdot \sqrt{3}}{0{,}11 + 0{,}80 \cdot \frac{\sqrt{3}}{2}}} = \sqrt{\frac{16{,}991}{0{,}8028}} \approx \sqrt{21{,}165} \approx 4{,}60\,\frac{\text{rad}}{\text{s}}
+\]
+
+\newpage
+
+% ==================== ZADANIE 13 ====================
+\section*{Zadanie 13}
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{zad_13_schemat.png}
+\end{center}
+\begin{tresc}
+\textbf{Treść zadania:} Samochód jedzie po zakręcie o promieniu $r$. Nawierzchnia zakrętu nachylona jest pod kątem $\theta$ do poziomu (do wnętrza łuku). \\
+a) Pokaż, że jeśli nie ma tarcia, a prędkość samochodu wynosi $v$, to pojazd ten nie wpadnie w poślizg, gdy spełniona będzie równość $v^2 = r g \tan\theta$. \\
+b) Załóżmy, że $\theta = 0^\circ$, a współczynnik tarcia wynosi $\mu \neq 0$. Jaki znak ograniczenia prędkości należy ustawić przed tym zakrętem, jeśli $r = 125\,\text{m}$, $\mu = 0{,}36$ i $g = 10\,\text{m/s}^2$? \\
+c) Pokaż, że gdy współczynnik tarcia wynosi $\mu \neq 0$, to maksymalna szybkość, przy której samochód nie wypadnie z zakrętu na skutek poślizgu, przy założeniu, że $\mu\tan\theta < 1$, dana jest wzorem $v_{\max} = \left[rg(\mu + \tan\theta)/(1 - \mu\tan\theta)\right]^{1/2}$.
+\end{tresc}
+
+\begin{teoria}
+\textbf{Teoria i najważniejsze wzory:} \\
+W nieinercjalnym układzie odniesienia (NUO) związanym z samochodem działają: ciężar $m\vec{g}$ (pionowo w dół), siła odśrodkowa $F_{\text{od}} = \frac{mv^2}{r}$ (poziomo na zewnątrz łuku), siła reakcji $\vec{N}$ (prostopadle do jezdni) oraz maksymalna siła tarcia statycznego $T_{\max} = \mu N$ (wzdłuż jezdni, przeciwnie do kierunku poślizgu).
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Brak tarcia ($T = 0$):} \\
+    Rzutujemy siły na kierunek równoległy do nachylonej nawierzchni:
+    \[
+        F_{\text{od}}\cos\theta = mg\sin\theta \implies \frac{mv^2}{r}\cos\theta = mg\sin\theta \implies v^2 = r g \tan\theta
+    \]
+
+    \item \textbf{Płaski zakręt ($\theta = 0^\circ$):} \\
+    Warunek braku poślizgu $F_{\text{od}} \le \mu N$, gdzie $N = mg$:
+    \[
+        \frac{mv_{\max}^2}{r} = \mu mg \implies v_{\max} = \sqrt{\mu r g} = \sqrt{0{,}36 \cdot 125 \cdot 10} = \sqrt{450} \approx 21{,}21\,\frac{\text{m}}{\text{s}} \approx 76{,}37\,\frac{\text{km}}{\text{h}}
+    \]
+    Dla bezpieczeństwa należy ustawić znak ograniczenia prędkości do \textbf{70 km/h}.
+
+    \item \textbf{Zakręt nachylony z tarciem ($\mu \neq 0$):} \\
+    Przy maksymalnej prędkości samochód ma tendencję do wyślizgiwania się w górę równi, więc tarcie $T_{\max} = \mu N$ działa w dół równi. Rzutując siły na oś prostopadłą i równoległą do jezdni:
+    \begin{align*}
+        N &= mg\cos\theta + \frac{mv_{\max}^2}{r}\sin\theta \\
+        \frac{mv_{\max}^2}{r}\cos\theta &= mg\sin\theta + \mu N
+    \end{align*}
+    Podstawiając $N$ do drugiego równania i dzieląc przez $m$:
+    \[
+        \frac{v_{\max}^2}{r}(\cos\theta - \mu\sin\theta) = g(\sin\theta + \mu\cos\theta)
+    \]
+    Dzieląc obie strony przez $\cos\theta$ (przy założeniu $1 - \mu\tan\theta > 0$):
+    \[
+        v_{\max}^2 = r g \frac{\mu + \tan\theta}{1 - \mu\tan\theta} \implies v_{\max} = \left[\frac{rg(\mu + \tan\theta)}{1 - \mu\tan\theta}\right]^{1/2}
+    \]
+\end{enumerate}
+
+\end{document}
