@@ -1,0 +1,689 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[polish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{polish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{subbg}{HTML}{F0F4F8}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    pdftitle={Opracowanie zagadnień do egzaminu licencjackiego z fizyki}
+}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=3pt}
+
+\newcommand{\partheader}[2]{
+    \clearpage
+    \thispagestyle{plain}
+    \vspace*{1.5cm}
+    \noindent\colorbox{subbg}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
+        \vspace{0.6cm}
+        \centering
+        {\large\bfseries\color{accent} CZĘŚĆ #1}\\[0.3cm]
+        {\LARGE\bfseries\color{primary} #2}
+        \vspace{0.6cm}
+    }}
+    \vspace{0.8cm}
+    \addcontentsline{toc}{part}{Część #1: #2}
+}
+
+\begin{document}
+
+% --- STRONA TYTUŁOWA ---
+\begin{titlepage}
+    \centering
+    \vspace*{2.2cm}
+    {\color{accent}\rule{\textwidth}{1.5pt}}\\[0.6cm]
+    {\Huge\bfseries\color{primary} Opracowanie zagadnień\\do egzaminu dyplomowego\par}
+    \vspace{0.4cm}
+    {\Large\color{accent} Fizyka I stopnia (studia licencjackie)\par}
+    \vspace{0.4cm}
+    {\color{accent}\rule{\textwidth}{1.5pt}}\\[1.2cm]
+    {\normalsize Kompletne kompendium obejmujące wszystkie trzy listy pytań egzaminacyjnych:\\
+    \textbf{I. Fizyka ogólna} (zagadnienia 1--37)\\
+    \textbf{II. Fizyka teoretyczna} (zagadnienia 1--17)\\
+    \textbf{III. Ekonofizyka} (zagadnienia 1--8)\par}
+    \vfill
+    {\small\color{gray} Materiał opracowany na podstawie oficjalnych list pytań egzaminacyjnych.\par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% --- SPIS TREŚCI ---
+\tableofcontents
+
+% ==============================================================================
+% CZĘŚĆ I: FIZYKA OGÓLNA
+% ==============================================================================
+\partheader{I}{Lista pytań z fizyki ogólnej}
+
+\section{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu}
+\begin{itemize}
+    \item \textbf{I zasada dynamiki (zasada bezwładności):} w inercjalnym układzie odniesienia, jeśli na ciało nie działa żadna siła lub działające siły się równoważą ($\sum \mathbf{F}_i = 0$), ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym ($\mathbf{v} = \mathrm{const}$).
+    \item \textbf{II zasada dynamiki:} w układzie inercjalnym szybkość zmiany pędu ciała $\mathbf{p} = m\mathbf{v}$ jest równa wypadkowej sile działającej na ciało:
+    \begin{equation}
+    \mathbf{F}_{\text{wyp}} = \frac{d\mathbf{p}}{dt} \xrightarrow{m=\mathrm{const}} \mathbf{F}_{\text{wyp}} = m\mathbf{a}.
+    \end{equation}
+    \item \textbf{III zasada dynamiki (akcji i reakcji):} wzajemne oddziaływania dwóch ciał są zawsze równe co do wartości, mają ten sam kierunek i przeciwne zwroty: $\mathbf{F}_{12} = -\mathbf{F}_{21}$ (siły te są przyłożone do różnych ciał, więc się nie równoważą).
+    \item \textbf{Zasada zachowania pędu:} dla układu izolowanego (wypadkowa siła zewnętrzna $\mathbf{F}_{\text{zew}} = 0$) całkowity pęd układu pozostaje stały w czasie: $\mathbf{P} = \sum_{i=1}^N \mathbf{p}_i = \mathrm{const}$.
+\end{itemize}
+
+\section{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności}
+\textbf{Inercjalny układ odniesienia} to układ, w którym spełniona jest pierwsza zasada dynamiki Newtona (porusza się ruchem jednostajnym prostoliniowym względem innego układu inercjalnego). \textbf{Układ nieinercjalny} porusza się z przyspieszeniem liniowym $\mathbf{a}_0$ lub obraca się z prędkością kątową $\boldsymbol{\omega}$.
+
+Aby stosować II zasadę dynamiki w układzie nieinercjalnym, należy wprowadzić pozorne \textbf{siły bezwładności}:
+\begin{equation}
+\mathbf{F}_{\text{bezwł}} = -m\mathbf{a}_0 - 2m(\boldsymbol{\omega} \times \mathbf{v}') - m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \mathbf{r}') - m\left(\frac{d\boldsymbol{\omega}}{dt} \times \mathbf{r}'\right),
+\end{equation}
+gdzie kolejne wyrazy oznaczają: siłę bezwładności ruchu postępowego, \textbf{siłę Coriolisa}, \textbf{siłę odśrodkową} oraz siłę transwersalną (Eulera).
+
+\section{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej}
+\begin{itemize}
+    \item \textbf{Praca mechaniczna} wykonana przez siłę $\mathbf{F}$ na drodze od punktu $A$ do $B$: $W_{AB} = \int_A^B \mathbf{F} \cdot d\mathbf{r}$. Z twierdzenia o pracy i energii kinetycznej: $W_{\text{wyp}} = \Delta E_k$, gdzie $E_k = \frac{1}{2}mv^2$.
+    \item \textbf{Siły zachowawcze:} praca takiej siły nie zależy od kształtu toru, lecz wyłącznie od położenia punktu początkowego i końcowego ($\oint \mathbf{F}\cdot d\mathbf{r} = 0$, równoważnie $\nabla \times \mathbf{F} = 0$). Dla siły zachowawczej istnieje \textbf{energia potencjalna} $E_p(\mathbf{r})$ taka, że $\mathbf{F} = -\nabla E_p$, a $W_{AB} = E_p(A) - E_p(B)$.
+    \item \textbf{Zasada zachowania energii mechanicznej:} jeżeli w układzie działają wyłącznie siły zachowawcze (brak tarcia i oporów), całkowita energia mechaniczna jest stała: $E = E_k + E_p = \mathrm{const}$.
+\end{itemize}
+
+\section{Dynamika bryły sztywnej. Zasada zachowania momentu pędu}
+\textbf{Bryła sztywna} to układ punktów materialnych, w którym odległości między dowolnymi dwoma punktami są niezmienne. Ruch bryły jest złożeniem ruchu postępowego środka masy oraz ruchu obrotowego wokół osi.
+\begin{itemize}
+    \item \textbf{Moment pędu} punktu materialnego: $\mathbf{L} = \mathbf{r} \times \mathbf{p}$; dla bryły obracającej się wokół stałej osi: $L = I\omega$, gdzie $I = \sum_i m_i r_i^2 = \int r^2\,dm$ to \textbf{moment bezwładności} (twierdzenie Steinera: $I = I_0 + md^2$).
+    \item \textbf{II zasada dynamiki dla ruchu obrotowego:} szybkość zmiany momentu pędu jest równa wypadkowemu momentowi sił zewnętrznych $\mathbf{M} = \mathbf{r} \times \mathbf{F}$:
+    \begin{equation}
+    \frac{d\mathbf{L}}{dt} = \mathbf{M}_{\text{zew}} \xrightarrow{I=\mathrm{const}} I\boldsymbol{\varepsilon} = \mathbf{M}_{\text{zew}}, \qquad E_{k,\text{obr}} = \frac{1}{2}I\omega^2.
+    \end{equation}
+    \item \textbf{Zasada zachowania momentu pędu:} gdy wypadkowy moment sił zewnętrznych względem danej osi lub punktu wynosi zero ($\mathbf{M}_{\text{zew}} = 0$), całkowity moment pędu bryły jest zachowany ($\mathbf{L} = \mathrm{const}$).
+\end{itemize}
+
+\section{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans}
+\begin{itemize}
+    \item \textbf{Oscylator harmoniczny nietłumiony:} $\ddot{x} + \omega_0^2 x = 0$, rozwiązanie $x(t) = A\cos(\omega_0 t + \phi)$, energia $E = \frac{1}{2}kA^2 = \mathrm{const}$.
+    \item \textbf{Drgania tłumione:} przy sile oporu $F_t = -b\dot{x}$ otrzymujemy $\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = 0$, gdzie $\beta = b/(2m)$. Dla słabego tłumienia ($\beta < \omega_0$) ruch ma postać $x(t) = A_0 e^{-\beta t}\cos(\omega t + \phi)$ z częstością $\omega = \sqrt{\omega_0^2 - \beta^2}$. Dla $\beta = \omega_0$ zachodzi tłumienie krytyczne, a dla $\beta > \omega_0$ ruch aperiodyczny.
+    \item \textbf{Drgania wymuszone i rezonans:} równanie $\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\Omega t)$ daje w stanie ustalonym amplitudę:
+    \begin{equation}
+    A(\Omega) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\beta^2 \Omega^2}}.
+    \end{equation}
+    \textbf{Rezonans amplitudowy} (gwałtowny wzrost amplitudy) występuje dla częstości $\Omega_{\text{rez}} = \sqrt{\omega_0^2 - 2\beta^2}$.
+\end{itemize}
+
+\section{Grawitacja: prawo grawitacji Newtona, prawa Keplera, grawitacyjna energia potencjalna}
+\begin{itemize}
+    \item \textbf{Prawo powszechnego ciążenia Newtona:} dwie masy punktowe $M$ i $m$ oddalone o $r$ przyciągają się siłą:
+    \begin{equation}
+    \mathbf{F} = -G\frac{Mm}{r^2}\hat{\mathbf{r}}, \qquad G \approx 6{,}674 \cdot 10^{-11}\,\frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}.
+    \end{equation}
+    \item \textbf{Prawa Keplera:} (I) Orbity planet są elipsami, w których jednym z ognisk znajduje się Słońce. (II) Promień wodzący planety zakreśla w równych odstępach czasu równe pola powierzchni ($\frac{dA}{dt} = \frac{L}{2m} = \mathrm{const}$). (III) Kwadrat okresu obiegu planety jest proporcjonalny do sześcianu wielkiej półosi orbity: $\frac{T^2}{a^3} = \frac{4\pi^2}{GM}$.
+    \item \textbf{Grawitacyjna energia potencjalna} (przy warunku $E_p(\infty) = 0$): $E_p(r) = -G\frac{Mm}{r}$. Pierwsza prędkość kosmiczna $v_I = \sqrt{GM/R}$, druga $v_{II} = \sqrt{2GM/R}$.
+\end{itemize}
+
+\section{Statyka i dynamika płynów: prawo Pascala, prawo Archimedesa, równanie ciągłości strugi, równanie Bernoulliego}
+\begin{itemize}
+    \item \textbf{Prawo Pascala:} ciśnienie wywierane z zewnątrz na płyn zamknięty w naczyniu rozchodzi się jednakowo we wszystkich kierunkach. Ciśnienie hydrostatyczne: $p = p_0 + \rho g h$.
+    \item \textbf{Prawo Archimedesa:} na ciało zanurzone w płynie działa pionowa, skierowana ku górze siła wyporu równa ciężarowi wypartego płynu: $F_w = \rho_{\text{płynu}} V_{\text{zan}} g$.
+    \item \textbf{Równanie ciągłości strugi} (dla płynu nieściśliwego, $\rho = \mathrm{const}$): strumień objętości jest stały wzdłuż rurki prądu: $S_1 v_1 = S_2 v_2 = \mathrm{const}$.
+    \item \textbf{Równanie Bernoulliego} (zasada zachowania energii dla przepływu stacjonarnego płynu doskonałego):
+    \begin{equation}
+    p + \frac{1}{2}\rho v^2 + \rho g h = \mathrm{const}.
+    \end{equation}
+\end{itemize}
+
+\section{Transformacje Galileusza. Transformacja Lorentza. Relatywistyczne transformacje długości, prędkości i czasu. Relatywistyczny pęd i energia kinetyczna}
+\begin{itemize}
+    \item \textbf{Transformacja Galileusza} (układ $U'$ porusza się względem $U$ z prędkością $v$ wzdłuż osi $x$): $x' = x - vt$, $y'=y$, $z'=z$, $t'=t$; składanie prędkości: $u_x = u'_x + v$.
+    \item \textbf{Transformacja Lorentza} (postulaty STW Einsteina: równoważność układów inercjalnych oraz stałość prędkości światła $c$ w próżni):
+    \begin{equation}
+    x' = \gamma(x - vt), \qquad t' = \gamma\left(t - \frac{vx}{c^2}\right), \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}.
+    \end{equation}
+    \item \textbf{Konsekwencje kinematyczne:} dylatacja czasu $\Delta t = \gamma \Delta t_0$, kontrakcja (skrócenie) długości $l = l_0 / \gamma$, relatywistyczne składanie prędkości $u_x = \frac{u'_x + v}{1 + u'_x v / c^2}$.
+    \item \textbf{Dynamika relatywistyczna:} pęd $\mathbf{p} = \gamma m_0 \mathbf{v}$, energia całkowita $E = \gamma m_0 c^2 = \sqrt{p^2 c^2 + m_0^2 c^4}$, energia kinetyczna $E_k = (\gamma - 1)m_0 c^2$.
+\end{itemize}
+
+\section{Gaz doskonały, jego przemiany i równanie stanu}
+\textbf{Gaz doskonały} to model gazu złożonego z punktowych cząsteczek nieoddziałujących na odległość i zderzających się wyłącznie sprężyście.
+\begin{itemize}
+    \item \textbf{Równanie stanu (Clapeyrona):} $pV = nRT = N k_B T$, gdzie $R \approx 8{,}314\,\text{J/(mol}\cdot\text{K)}$, $k_B = R/N_A$.
+    \item \textbf{Przemiany termodynamiczne} (dla $n = \mathrm{const}$):
+    \begin{itemize}
+        \item \textit{Izotermiczna} ($T = \mathrm{const}$): $pV = \mathrm{const}$ (prawo Boyle'a-Mariotte'a), $\Delta U = 0$, $Q = W = nRT\ln(V_2/V_1)$.
+        \item \textit{Izobaryczna} ($p = \mathrm{const}$): $V/T = \mathrm{const}$ (prawo Gay-Lussaca), $W = p\Delta V$.
+        \item \textit{Izochoryczna} ($V = \mathrm{const}$): $p/T = \mathrm{const}$ (prawo Charlesa), $W = 0$, $Q = \Delta U = nC_V\Delta T$.
+        \item \textit{Adiabatyczna} ($\delta Q = 0$): $pV^\kappa = \mathrm{const}$ (równanie Poissona), gdzie $\kappa = C_p / C_V$ to wykładnik adiabaty (relacja Mayera: $C_p - C_V = R$).
+    \end{itemize}
+\end{itemize}
+
+\section{Pierwsza zasada termodynamiki. Zasada ekwipartycji energii}
+\begin{itemize}
+    \item \textbf{I zasada termodynamiki:} zmiana energii wewnętrznej układu wynosi $\Delta U = Q - W$, gdzie $Q$ to ciepło dostarczone do układu, a $W = \int p\,dV$ to praca wykonana przez układ.
+    \item \textbf{Zasada ekwipartycji energii:} w równowadze termicznej o temperaturze $T$ na każdy kwadratowy stopień swobody cząsteczki przypada średnia energia kinetyczna równa $\frac{1}{2}k_B T$. Dla $f$ stopni swobody (np. $f=3$ dla gazu jednoatomowego, $f=5$ dla dwuatomowego w temp. pokojowej) energia wewnętrzna $n$ moli gazu doskonałego wynosi $U = \frac{f}{2}nRT$, a ciepło molowe $C_V = \frac{f}{2}R$.
+\end{itemize}
+
+\section{Druga zasada termodynamiki. Ciepło zredukowane, entropia}
+\textbf{II zasada termodynamiki} określa kierunek procesów samorzutnych (niemożliwość całkowitej zamiany ciepła na pracę w cyklu -- sformułowanie Kelvina-Plancka; niemożliwość samorzutnego przepływu ciepła od ciała zimniejszego do cieplejszego -- sformułowanie Clausiusa).
+\begin{itemize}
+    \item \textbf{Ciepło zredukowane:} stosunek elementarnej ilości ciepła wymienionego w procesie odwracalnym do temperatury bezwzględnej: $\frac{\delta Q_{\text{odwr}}}{T}$. Całka z ciepła zredukowanego po cyklu odwracalnym wynosi zero ($\oint \frac{\delta Q_{\text{odwr}}}{T} = 0$).
+    \item \textbf{Entropia $S$:} funkcja stanu zdefiniowana przez różniczkę $dS = \frac{\delta Q_{\text{odwr}}}{T}$ (statystycznie według Boltzmanna: $S = k_B \ln \Omega$). Dla dowolnego procesu zachodzi nierówność Clausiusa $dS \ge \frac{\delta Q}{T}$, co oznacza, że w układzie izolowanym entropia nie maleje ($\Delta S \ge 0$). Sprawność cyklu Carnota: $\eta = 1 - T_2/T_1$.
+\end{itemize}
+
+\section{Siły spójności: napięcie powierzchniowe, włoskowatość. Ruchy Browna}
+\begin{itemize}
+    \item \textbf{Napięcie powierzchniowe $\sigma$:} wynikiem niezrównoważonych sił przyciągania międzycząsteczkowego (kohezji) na powierzchni cieczy jest dążenie do minimalizacji pola powierzchni. Definiujemy $\sigma = \frac{dE_p}{dS} = \frac{F}{l}$ $[\text{N/m}]$. Nadciśnienie wewnątrz kulistej kropli o promieniu $R$ określa wzór Laplace'a: $\Delta p = \frac{2\sigma}{R}$ (dla bańki mydlanej $\frac{4\sigma}{R}$).
+    \item \textbf{Włoskowatość (zjawiska kapilarne):} podnoszenie się (zwilżanie, kąt $\theta < 90^\circ$) lub obniżanie (brak zwilżania, $\theta > 90^\circ$) poziomu cieczy w cienkich rurkach (kapilarach) o promieniu $r$ na wysokość $h = \frac{2\sigma\cos\theta}{\rho g r}$ (wzór Jurina).
+    \item \textbf{Ruchy Browna:} chaotyczne, nieustanne ruchy cząstek zawieszonych w płynie wywołane nieskompensowanymi zderzeniami z cząsteczkami ośrodka. Średni kwadrat przesunięcia rośnie liniowo z czasem: $\langle \Delta r^2 \rangle = 6 D t$, gdzie współczynnik dyfuzji wyraża relacja Einsteina-Smoluchowskiego $D = \frac{k_B T}{6\pi\eta r}$.
+\end{itemize}
+
+\section{Zjawiska transportu w gazach: dyfuzja, przewodnictwo cieplne, lepkość, przewodnictwo elektryczne}
+Zjawiska transportu powstają w wyniku dążenia układu nierównowagowego do stanu równowagi poprzez zderzenia cząsteczek (charakteryzowane średnią drogą swobodną $\lambda$ i średnią prędkością termiczną $\bar{v}$):
+\begin{itemize}
+    \item \textbf{Dyfuzja (transport masy):} I prawo Ficka $\mathbf{j}_n = -D \nabla n$, gdzie $D = \frac{1}{3}\bar{v}\lambda$.
+    \item \textbf{Przewodnictwo cieplne (transport energii):} prawo Fouriera $\mathbf{q} = -\kappa \nabla T$, gdzie $\kappa = \frac{1}{3}\rho c_V \bar{v}\lambda$.
+    \item \textbf{Lepkość (transport pędu):} prawo Newtona $\tau_{xy} = -\eta \frac{dv_x}{dy}$, gdzie współczynnik lepkości dynamicznej $\eta = \frac{1}{3}\rho \bar{v}\lambda$ (nie zależy od ciśnienia w szerokim zakresie, rośnie z $\sqrt{T}$).
+    \item \textbf{Przewodnictwo elektryczne (transport ładunku):} w zjonizowanym gazie (plazmie) pod wpływem pola $\mathbf{E}$ nośniki uzyskują prędkość unoszenia, co daje prawo Ohma $\mathbf{j} = \sigma_e \mathbf{E}$.
+\end{itemize}
+
+\section{Potencjał elektryczny, natężenie pola elektrycznego. Strumień pola elektrycznego. Prawo Gaussa}
+\begin{itemize}
+    \item \textbf{Natężenie pola elektrycznego:} $\mathbf{E} = \frac{\mathbf{F}}{q_0}$; dla ładunku punktowego $\mathbf{E} = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{\mathbf{r}}$.
+    \item \textbf{Potencjał elektryczny $V$:} energia potencjalna przypadająca na jednostkowy ładunek próbny: $V = \frac{E_p}{q_0}$, napięcie $U_{AB} = V_A - V_B = \int_A^B \mathbf{E}\cdot d\mathbf{l}$. Związek różniczkowy: $\mathbf{E} = -\nabla V$.
+    \item \textbf{Strumień pola elektrycznego} przez powierzchnię $S$: $\Phi_E = \int_S \mathbf{E}\cdot d\mathbf{S}$.
+    \item \textbf{Prawo Gaussa:} $\oint_S \mathbf{E}\cdot d\mathbf{S} = \frac{Q_{\text{wew}}}{\varepsilon_0}$ (różniczkowo: $\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$).
+\end{itemize}
+
+\section{Dielektryk w polu elektrycznym. Polaryzacja dielektryka. Zjawiska elektrostrykcji i piezoelektryczności. Ferroelektryki. Pojemność kondensatora z dielektrykiem}
+\begin{itemize}
+    \item \textbf{Polaryzacja dielektryka:} pod wpływem zewnętrznego pola $\mathbf{E}$ w dielektryku powstaje makroskopowy moment dipolowy na jednostkę objętości -- wektor polaryzacji $\mathbf{P} = \varepsilon_0 \chi_e \mathbf{E}$, co osłabia pole wewnątrz materiału $\varepsilon_r$-krotnie ($E = E_0 / \varepsilon_r$, gdzie $\varepsilon_r = 1 + \chi_e$). Wektor indukcji elektrycznej: $\mathbf{D} = \varepsilon_0\mathbf{E} + \mathbf{P} = \varepsilon_0\varepsilon_r\mathbf{E}$.
+    \item \textbf{Elektrostrykcja:} odkształcenie mechaniczne dowolnego dielektryka proporcjonalne do kwadratu natężenia pola elektrycznego ($\Delta l / l \propto E^2$, brak zjawiska odwrotnego).
+    \item \textbf{Piezoelektryczność:} powstawanie ładunków na powierzchniach kryształu bez środka symetrii pod wpływem naprężenia mechanicznego (efekt prosty) oraz liniowe odkształcenie pod wpływem pola $\mathbf{E}$ (efekt odwrotny, np. kwarc).
+    \item \textbf{Ferroelektryki:} dielektryki wykazujące spontaniczną polaryzację poniżej temperatury Curie $T_C$ oraz pętlę histerezy dielektrycznej (np. tytanian baru $\text{BaTiO}_3$).
+    \item \textbf{Pojemność kondensatora} z dielektrykiem wzrasta $\varepsilon_r$-krotnie: $C = \varepsilon_r C_0$; dla kondensatora płaskiego $C = \frac{\varepsilon_0 \varepsilon_r S}{d}$.
+\end{itemize}
+
+\section{Klasyczny model przewodnictwa elektrycznego}
+\textbf{Model Drudego} traktuje elektrony przewodnictwa w metalu jak klasyczny gaz elektronowy poruszający się w sieci nieruchomych jonów. Pod wpływem pola $\mathbf{E}$ elektron doznaje przyspieszenia $\mathbf{a} = -\frac{e\mathbf{E}}{m_e}$, a w wyniku zderzeń (średni czas relaksacji $\tau$) uzyskuje średnią prędkość unoszenia $\mathbf{v}_d = -\frac{e\tau}{m_e}\mathbf{E}$.
+Gęstość prądu wynosi $\mathbf{j} = -n e \mathbf{v}_d = \frac{n e^2 \tau}{m_e}\mathbf{E} = \sigma \mathbf{E}$, co odtwarza prawo Ohma oraz prawo Wiedemanna-Franza ($\kappa / \sigma = L T$), jednak błędnie przewiduje temperaturową zależność oporu ($\rho \propto \sqrt{T}$ zamiast eksperymentalnego $\rho \propto T$) oraz elektronowy wkład do ciepła właściwego.
+
+\section{Prawo Ohma. Siła elektromotoryczna. Reguły Kirchhoffa. Praca i moc prądu}
+\begin{itemize}
+    \item \textbf{Prawo Ohma:} w postaci mikroskopowej $\mathbf{j} = \sigma \mathbf{E}$; dla jednorodnego odcinka obwodu $I = \frac{U}{R}$, gdzie opór przewodnika $R = \rho \frac{l}{S}$.
+    \item \textbf{Siła elektromotoryczna (SEM):} praca sił nieelektrostatycznych (chemicznych, indukcyjnych) przypadająca na jednostkowy ładunek w źródle: $\mathcal{E} = \frac{W_{\text{nieel}}}{q}$. Dla obwodu zamkniętego z oporem wewnętrznym $r_w$: $I = \frac{\mathcal{E}}{R + r_w}$.
+    \item \textbf{Prawa Kirchhoffa:} (I) Suma algebraiczna prądów wpływających do węzła jest równa zeru ($\sum I_k = 0$ -- zasada zachowania ładunku). (II) W każdym zamkniętym oczku obwodu suma sił elektromotorycznych jest równa sumie spadków napięć ($\sum \mathcal{E}_k = \sum I_i R_i$ -- zasada zachowania energii).
+    \item \textbf{Praca i moc prądu (prawo Joule'a-Lenza):} $W = U I t = I^2 R t$, moc $P = U I = I^2 R = U^2 / R$.
+\end{itemize}
+
+\section{Prawo Ampere'a; oddziaływanie dwóch przewodników z prądem. Indukcja elektromagnetyczna; prawo Faradaya}
+\begin{itemize}
+    \item \textbf{Prawo Ampere'a:} cyrkulacja wektora indukcji magnetycznej $\mathbf{B}$ wokół zamkniętego konturu $C$ jest proporcjonalna do sumy prądów przenikających przez powierzchnię rozpiętą na konturze: $\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{całk}}$.
+    \item \textbf{Oddziaływanie dwóch przewodników z prądem:} dwa równoległe przewodniki o długości $l$ odległe o $d$ z prądami $I_1, I_2$ oddziałują siłą elektrodynamiczną $F = \frac{\mu_0 I_1 I_2 l}{2\pi d}$ (przyciągają się dla prądów zgodnych, odpychają dla przeciwnych).
+    \item \textbf{Indukcja elektromagnetyczna (prawo Faradaya--Lenza):} zmiana strumienia indukcji magnetycznej $\Phi_B = \int_S \mathbf{B}\cdot d\mathbf{S}$ wzbudza siłę elektromotoryczną $\mathcal{E} = -\frac{d\Phi_B}{dt}$, generującą prąd przeciwdziałający zmianie strumienia.
+\end{itemize}
+
+\section{Materia w polu magnetycznym. Diamagnetyki, paramagnetyki, ferromagnetyki}
+Miarą namagnesowania materii jest wektor magnetyzacji $\mathbf{M} = \chi_m \mathbf{H}$ (gdzie $\mathbf{B} = \mu_0(\mathbf{H} + \mathbf{M}) = \mu_0 \mu_r \mathbf{H}$, $\mu_r = 1 + \chi_m$):
+\begin{itemize}
+    \item \textbf{Diamagnetyki} ($\chi_m < 0$, $|\chi_m| \sim 10^{-5}$, $\mu_r \lesssim 1$): atomy nie mają trwałego momentu magnetycznego; zewnętrzne pole indukuje momenty skierowane przeciwnie (zjawisko Larmora), słabo wypychane z pola (np. bizmut, woda, miedź).
+    \item \textbf{Paramagnetyki} ($\chi_m > 0$, $\chi_m \sim 10^{-5}\text{--}10^{-3}$, $\mu_r \gtrsim 1$): atomy mają trwałe momenty dipolowe porządkowane przez pole zewnętrzne przeciw ruchom termicznym; podatność opisuje prawo Curie $\chi_m = C / T$ (np. aluminium, tlen, platyna).
+    \item \textbf{Ferromagnetyki} ($\chi_m \gg 1$, $\mu_r \sim 10^2\text{--}10^5$): silne oddziaływania wymienne tworzą spontanicznie namagnesowane obszary (\textbf{domeny magnetyczne}). Wykazują nieliniową zależność $B(H)$, \textbf{pętlę histerezy} (remanencja, koercja) oraz przejście w paramagnetyk powyżej temperatury Curie $T_C$ (prawo Curie-Weissa: $\chi_m = \frac{C}{T - T_C}$; np. żelazo, kobalt, nikiel).
+\end{itemize}
+
+\section{Drgania własne i wymuszone w obwodach LC i RLC. Rezonans obwodu}
+\begin{itemize}
+    \item \textbf{Obwód LC (drgania własne nietłumione):} zasada zachowania energii $\frac{q^2}{2C} + \frac{1}{2}LI^2 = \mathrm{const}$ prowadzi do równania $\ddot{q} + \omega_0^2 q = 0$, gdzie częstość własna (wzór Thomsona) wynosi $\omega_0 = \frac{1}{\sqrt{LC}}$.
+    \item \textbf{Szeregowy obwód RLC z siłą wymuszającą $\mathcal{E}(t) = \mathcal{E}_0 \cos(\Omega t)$:} równanie $L\ddot{q} + R\dot{q} + \frac{1}{C}q = \mathcal{E}_0 \cos(\Omega t)$ daje amplitudę natężenia prądu $I_0 = \frac{\mathcal{E}_0}{Z}$, gdzie \textbf{impedancja (zawada)} wynosi:
+    \begin{equation}
+    Z = \sqrt{R^2 + (X_L - X_C)^2} = \sqrt{R^2 + \left(\Omega L - \frac{1}{\Omega C}\right)^2}.
+    \end{equation}
+    \item \textbf{Rezonans napięć:} zachodzi przy $\Omega = \omega_0 = \frac{1}{\sqrt{LC}}$, gdy $X_L = X_C$. Wówczas impedancja osiąga minimum ($Z = R$), natężenie prądu osiąga maksimum ($I_0 = \mathcal{E}_0/R$), a przesunięcie fazowe między napięciem a prądem wynosi $\varphi = 0$.
+\end{itemize}
+
+\section{Zasada superpozycji fal; fale stojące, dudnienia}
+\begin{itemize}
+    \item \textbf{Zasada superpozycji:} w ośrodku liniowym wypadkowe wychylenie w danym punkcie przestrzeni jest sumą algebraiczną (lub wektorową) wychyleń poszczególnych fal przechodzących przez ten punkt: $y = y_1 + y_2$.
+    \item \textbf{Fala stojąca:} powstaje w wyniku interferencji dwóch identycznych fal biegnących w przeciwnych kierunkach:
+    \begin{equation}
+    y(x, t) = A\sin(kx - \omega t) + A\sin(kx + \omega t) = \left[2A\sin(kx)\right]\cos(\omega t).
+    \end{equation}
+    Posiada nieruchome \textbf{węzły} ($kx = n\pi$, zerowa amplituda, brak transportu energii) oraz \textbf{strzałki} ($kx = (n + \frac{1}{2})\pi$, maksymalna amplituda $2A$).
+    \item \textbf{Dudnienia:} powstają przez nałożenie dwóch fal o bardzo zbliżonych częstościach $\omega_1 \approx \omega_2$:
+    \begin{equation}
+    y(t) = A\cos(\omega_1 t) + A\cos(\omega_2 t) = 2A\cos\left(\frac{\omega_1 - \omega_2}{2}t\right)\cos\left(\frac{\omega_1 + \omega_2}{2}t\right).
+    \end{equation}
+    Częstość zmian głośności (dudnień) wynosi $f_{\text{dud}} = |f_1 - f_2|$.
+\end{itemize}
+
+\section{Interferencja fal z dwóch identycznych źródeł punktowych. Doświadczenie Younga. Interferometr Michelsona}
+\begin{itemize}
+    \item \textbf{Warunki interferencji} dla dwóch fal spójnych o różnicy dróg optycznych $\Delta r = r_2 - r_1$ (różnicy faz $\Delta\varphi = \frac{2\pi}{\lambda}\Delta r$):
+    \begin{itemize}
+        \item \textit{Wzmocnienie (maksimum):} $\Delta r = m\lambda$ ($m \in \mathbb{Z}$).
+        \item \textit{Wygaszenie (minimum):} $\Delta r = \left(m + \frac{1}{2}\right)\lambda$.
+    \end{itemize}
+    W punkcie odległym ($D \gg d$, gdzie $d$ to odległość między źródłami): $\Delta r \approx d\sin\theta$.
+    \item \textbf{Doświadczenie Younga:} światło monochromatyczne przechodzi przez dwie szczeliny odległe o $d$ i pada na ekran odległy o $D$. Rozkład natężenia na ekranie: $I(\theta) = 4I_0 \cos^2\left(\frac{\pi d \sin\theta}{\lambda}\right)$. Odległość między sąsiednimi prążkami jasnymi wynosi $\Delta x = \frac{\lambda D}{d}$.
+    \item \textbf{Interferometr Michelsona:} wiązka światła jest dzielona przez płytkę półprzepuszczalną na dwa prostopadłe ramiona zakończone zwierciadłami. Przesunięcie jednego zwierciadła o $\Delta L$ zmienia różnicę dróg optycznych o $2\Delta L$, powodując przesunięcie $N = \frac{2\Delta L}{\lambda}$ prążków interferencyjnych (zastosowany w doświadczeniu Michelsona-Morleya oraz w detektorach fal grawitacyjnych LIGO).
+\end{itemize}
+
+\section{Zjawisko Dopplera dla fal mechanicznych i elektromagnetycznych; fala uderzeniowa}
+\begin{itemize}
+    \item \textbf{Zjawisko Dopplera dla fal mechanicznych (akustycznych):} zależy od prędkości obserwatora $v_o$ i źródła $v_z$ względem ośrodka (prędkość fali $v$):
+    \begin{equation}
+    f' = f_0 \frac{v \pm v_o}{v \mp v_z} \qquad (\text{górne znaki przy zbliżaniu, dolne przy oddalaniu}).
+    \end{equation}
+    \item \textbf{Relatywistyczne zjawisko Dopplera dla fal elektromagnetycznych:} brak ośrodka nośnego; przy względnej prędkości zbliżania $v$ ($\beta = v/c$):
+    \begin{equation}
+    f' = f_0 \sqrt{\frac{1 + \beta}{1 - \beta}} \qquad (\text{dla oddalania: } f' = f_0 \sqrt{\frac{1 - \beta}{1 + \beta}}).
+    \end{equation}
+    \item \textbf{Fala uderzeniowa:} powstaje, gdy źródło porusza się w ośrodku z prędkością naddźwiękową ($v_z > v$). Czoła kolejnych fal tworzą obwiednię w kształcie stożka Macha o kącie rozwarcia $\sin\alpha = \frac{v}{v_z} = \frac{1}{\mathrm{Ma}}$.
+\end{itemize}
+
+\section{Przegląd widma fal elektromagnetycznych; najważniejsze cechy poszczególnych rodzajów promieniowania}
+Widmo fal elektromagnetycznych uporządkowane według rosnącej częstości $f$ i energii fotonów $E = hf$ (malejącej długości fali $\lambda = c/f$):
+\begin{enumerate}
+    \item \textbf{Fale radiowe} ($\lambda > 0{,}1\,\text{m}$): generowane przez obwody drgające LC i anteny; telekomunikacja, radioastronomia.
+    \item \textbf{Mikrofale} ($\lambda \approx 1\,\text{mm}\text{--}0{,}1\,\text{m}$): wzbudzają rotacje cząsteczek (np. wody); radar, łączność satelitarna, mikrofalowe promieniowanie tła (CMB).
+    \item \textbf{Podczerwień (IR)} ($\lambda \approx 780\,\text{nm}\text{--}1\,\text{mm}$): promieniowanie cieplne ciał, wzbudza drgania (oscylacje) cząsteczek; termowizja, spektroskopia oscylacyjna.
+    \item \textbf{Światło widzialne} ($\lambda \approx 380\text{--}780\,\text{nm}$): przejścia elektronów walencyjnych w atomach; odbierane przez ludzkie oko.
+    \item \textbf{Nadfiotet (UV)} ($\lambda \approx 10\text{--}380\,\text{nm}$): przejścia elektronowe o wyższej energii, wywołuje efekt fotoelektryczny, fluorescencję i reakcje fotochemiczne (synteza witaminy D, sterylizacja).
+    \item \textbf{Promieniowanie rentgenowskie (X)} ($\lambda \approx 10^{-2}\text{--}10\,\text{nm}$): przejścia elektronów na wewnętrznych powłokach atomowych oraz promieniowanie hamowania; silnie przenikliwe, diagnostyka medyczna, krystalografia (dyfrakcja rentgenowska).
+    \item \textbf{Promieniowanie gamma ($\gamma$)} ($\lambda < 10^{-2}\,\text{nm}$): przejścia energetyczne w jądrach atomowych, anihilacja cząstek i procesy astrofizyczne; największa energia i przenikliwość, silnie jonizujące.
+\end{enumerate}
+
+\section{Dyfrakcja wiązki świetlnej; zasada Huygensa-Fresnela, dyfrakcja Fraunhofera na szczelinie, siatka dyfrakcyjna}
+\begin{itemize}
+    \item \textbf{Zasada Huygensa-Fresnela:} każdy punkt czoła fali staje się źródłem elementarnej fali kulistej, a wypadkowe pole w dowolnym punkcie przestrzeni powstaje w wyniku interferencji wszystkich fal elementarnych.
+    \item \textbf{Dyfrakcja Fraunhofera (w polu dalekim) na pojedynczej szczelinie} o szerokości $b$: minima natężenia występują pod kątami spełniającymi warunek:
+    \begin{equation}
+    b\sin\theta = m\lambda \qquad (m = \pm 1, \pm 2, \dots), \qquad I(\theta) = I_0 \left(\frac{\sin\beta}{\beta}\right)^2, \quad \beta = \frac{\pi b \sin\theta}{\lambda}.
+    \end{equation}
+    \item \textbf{Siatka dyfrakcyjna:} układ wielu równoległych szczelin o stałej siatki $d$. Warunek głównych maksimów interferencyjnych:
+    \begin{equation}
+    d\sin\theta = m\lambda \qquad (m = 0, \pm 1, \pm 2, \dots).
+    \end{equation}
+    Zdolność rozdzielcza siatki o $N$ szczelinach w $m$-tym rzędzie widma wynosi $R = \frac{\lambda}{\Delta\lambda} = mN$.
+\end{itemize}
+
+\section{Optyka geometryczna jako graniczny przypadek optyki falowej. Podstawowe przyrządy optyczne: lupa, luneta, mikroskop}
+Optyka geometryczna stanowi przybliżenie optyki falowej w granicy $\lambda \to 0$ (gdy rozmiary przeszkód i apertur $d \gg \lambda$, zjawiska dyfrakcji są zaniedbywalne, a propagację opisują promienie prostopadłe do powierzchni falowych -- równanie eikonału). Równanie cienkiej soczewki: $\frac{1}{f} = \frac{1}{x} + \frac{1}{y} = (n - 1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right)$.
+\begin{itemize}
+    \item \textbf{Lupa:} pojedyncza soczewka skupiająca o krótkiej ogniskowej $f$; daje obraz pozorny, prosty i powiększony. Powiększenie kątowe (dla oka zaadaptowanego do nieskończoności): $P = \frac{d_0}{f}$, gdzie $d_0 \approx 25\,\text{cm}$ to odległość dobrego widzenia.
+    \item \textbf{Luneta (teleskop soczewkowy):} układ obiektywu o dużej ogniskowej $f_{\text{ob}}$ i okularu o małej ogniskowej $f_{\text{ok}}$ (w układzie afokalnym odległość między nimi wynosi $f_{\text{ob}} + f_{\text{ok}}$). Powiększenie kątowe: $P = \frac{f_{\text{ob}}}{f_{\text{ok}}}$.
+    \item \textbf{Mikroskop:} złożony z obiektywu i okularu o krótkich ogniskowych oddalonych o długość tubusu $\Delta$. Całkowite powiększenie jest iloczynem powiększenia poprzecznego obiektywu i powiększenia kątowego okularu: $P = p_{\text{ob}} \cdot P_{\text{ok}} = \frac{\Delta}{f_{\text{ob}}} \cdot \frac{d_0}{f_{\text{ok}}}$.
+\end{itemize}
+
+\section{Oddziaływanie światła z ośrodkiem; prawa odbicia i załamania, całkowite wewnętrzne odbicie, dyspersja normalna i anomalna}
+\begin{itemize}
+    \item \textbf{Prawo odbicia:} promień padający, odbity i normalna leżą w jednej płaszczyźnie, a kąt odbicia równa się kątowi padania ($\alpha = \beta$).
+    \item \textbf{Prawo załamania (Snelliusa):} $n_1 \sin\alpha = n_2 \sin\gamma$, gdzie $n = c/v$ to bezwzględny współczynnik załamania.
+    \item \textbf{Całkowite wewnętrzne odbicie:} zachodzi przy przejściu światła z ośrodka optycznie gęstszego do rzadszego ($n_1 > n_2$), gdy kąt padania przekroczy kąt graniczny $\sin\alpha_{\text{gr}} = \frac{n_2}{n_1}$ (podstawa działania światłowodów).
+    \item \textbf{Dyspersja światła:} zależność współczynnika załamania od długości fali $n(\lambda)$. W \textbf{dyspersji normalnej} $n$ maleje wraz ze wzrostem $\lambda$ ($\frac{dn}{d\lambda} < 0$; fiolet załamuje się silniej niż czerwień). W \textbf{dyspersji anomalnej} (w pobliżu pasm absorpcji) $n$ rośnie wraz z $\lambda$ ($\frac{dn}{d\lambda} > 0$).
+\end{itemize}
+
+\section{Polaryzacja fal elektromagnetycznych: prawo Malusa, kąt Brewstera, dwójłomność kryształów, dwójłomność wymuszona, aktywność optyczna ciał}
+\textbf{Polaryzacja} to uporządkowanie kierunku drgań wektora natężenia pola elektrycznego $\mathbf{E}$ w płaszczyźnie prostopadłej do kierunku rozchodzenia się fali (liniowa, kołowa, eliptyczna).
+\begin{itemize}
+    \item \textbf{Prawo Malusa:} natężenie światła liniowo spolaryzowanego po przejściu przez analizator, którego oś tworzy kąt $\theta$ z płaszczyzną polaryzacji wiązki padającej: $I = I_0 \cos^2\theta$.
+    \item \textbf{Kąt Brewstera $\alpha_B$:} kąt padania na granicę dielektryków, przy którym promień odbity i załamany tworzą kąt $90^\circ$, a światło odbite jest całkowicie spolaryzowane liniowo: $\tan\alpha_B = \frac{n_2}{n_1}$.
+    \item \textbf{Dwójłomność kryształów (anizotropia optyczna):} rozszczepienie wiązki w krysztale (np. kalcycie) na promień zwyczajny (spełniający prawo Snelliusa) i nadzwyczajny (o różnej prędkości fazowej i wzajemnie prostopadłych polaryzacjach).
+    \item \textbf{Dwójłomność wymuszona:} indukowanie anizotropii optycznej w ciałach izotropowych przez naprężenia mechaniczne (elastooptyka), pole elektryczne (efekt Kerra $\Delta n \propto E^2$, efekt Pockelsa $\Delta n \propto E$) lub pole magnetyczne (efekt Cottona-Moutona).
+    \item \textbf{Aktywność optyczna:} zdolność ośrodka (np. roztworu cukru, kwarcu) do skręcania płaszczyzny polaryzacji światła przechodzącego o kąt $\varphi = [\alpha] l c$ (prawo Biota).
+\end{itemize}
+
+\section{Naturalna szerokość linii widmowej -- czas życia stanów wzbudzonych. Stany metatrwałe}
+Stany wzbudzone atomów mają skończony średni czas życia $\tau$ (zanik wykładniczy populacji $N(t) = N_0 e^{-t/\tau}$). Zgodnie z relacją nieoznaczoności energia--czas $\Delta E \cdot \tau \gtrsim \hbar$, poziom energetyczny nie jest nieskończenie ostry, lecz ma \textbf{naturalną szerokość energetyczną} $\Gamma = \Delta E = \frac{\hbar}{\tau}$, co przekłada się na naturalną szerokość częstościową linii widmowej $\Delta\nu = \frac{1}{2\pi\tau}$ (profil Lorentza).
+
+\textbf{Stany metatrwałe} to stany wzbudzone, z których przejścia promieniste do stanów niższych są wzbronione przez kwantowe reguły wyboru (np. dla dipola elektrycznego). Ich czas życia jest o wiele rzędów wielkości dłuższy ($\tau \sim 10^{-3}\text{--}1\,\text{s}$) niż typowych stanów wzbudzonych ($\sim 10^{-8}\,\text{s}$), co umożliwia uzyskanie inwersji obsadzeń w laserach.
+
+\section{Doświadczenie Rutherforda -- wpływ rezultatów tego doświadczenia na model budowy atomu}
+Geiger i Marsden (pod kierunkiem E. Rutherforda, 1909) badali rozpraszanie cząstek $\alpha$ na cienkiej złotej folii. Większość cząstek przechodziła niemal bez odchylenia, lecz niewielka część ulegała rozproszeniu o bardzo duże kąty ($\theta > 90^\circ$), co obaliło model „ciasta z rodzynkami” J.J. Thomsona.
+
+Rutherford zaproponował \textbf{planetarny (jądrowy) model atomu}: niemal cała masa i cały dodatni ładunek atomu są skupione w niezwykle małym ($r \sim 10^{-15}\,\text{m}$) i gęstym \textbf{jądrze atomowym}, wokół którego krążą elektrony ($r_{\text{atomu}} \sim 10^{-10}\,\text{m}$). Model ten nie wyjaśniał jednak stabilności atomu (emisji promieniowania przez przyspieszane elektrony) i stał się punktem wyjścia dla kwantowego modelu Bohra.
+
+\section{Widmo promieniowania rentgenowskiego; ogólna charakterystyka, promieniowanie charakterystyczne, promieniowanie hamowania}
+Widmo lampy rentgenowskiej składa się z dwóch nałożonych składowych:
+\begin{itemize}
+    \item \textbf{Promieniowanie hamowania (ciągłe, \textit{Bremsstrahlung}):} powstaje w wyniku gwałtownego wyhamowywania elektronów w polu kulombowskim jąder anody. Widmo jest ciągłe i posiada ostrą granicę krótkofalową $\lambda_{\min} = \frac{hc}{eU}$ (prawo Duane'a-Hunta), odpowiadającą całkowitej zamianie energii kinetycznej elektronu $eU$ w energię jednego fotonu.
+    \item \textbf{Promieniowanie charakterystyczne (liniowe):} powstaje, gdy padający elektron wybije elektron z wewnętrznej powłoki atomu (np. $K$), a na powstałą lukę przeskakuje elektron z wyższej powłoki ($L \to K$: linia $K_\alpha$, $M \to K$: linia $K_\beta$). Częstości linii opisuje \textbf{prawo Moseleya}: $\sqrt{\nu} = a(Z - \sigma)$.
+\end{itemize}
+
+\section{Wzbudzanie i deekscytacja jąder i atomowych powłok elektronowych (kwanty gamma i X, elektrony konwersji wewnętrznej i elektrony Augera; zjawisko Mössbauera)}
+\begin{itemize}
+    \item \textbf{Deekscytacja atomu:} wybicie elektronu z głębokiej powłoki prowadzi do emisji \textbf{kwantu promieniowania X} lub bezpromienistego przekazania energii innemu elektronowi atomu, który zostaje wyemitowany jako \textbf{elektron Augera}.
+    \item \textbf{Deekscytacja jądra atomowego:} wzbudzone jądro przechodzi do stanu niższego poprzez emisję \textbf{kwantu promieniowania $\gamma$} albo poprzez \textbf{konwersję wewnętrzną} -- bezpośrednie przekazanie energii wzbudzenia jądra elektronowi z powłoki atomowej (najczęściej $K$), który opuszcza atom z energią $E_e = \Delta E_{\text{jądra}} - E_{\text{wiąz}}$.
+    \item \textbf{Zjawisko Mössbauera:} bezodrzutowa rezonansowa emisja i absorpcja promieniowania $\gamma$ przez jądra atomowe wbudowane w sieć krystaliczną. Pęd odrzutu przejmuje cały kryształ o ogromnej masie, dzięki czemu energia odrzutu $E_R = \frac{E_\gamma^2}{2Mc^2} \approx 0$, a linia zachowuje naturalną szerokość.
+\end{itemize}
+
+\section{Jądro atomowe, jego odkrycie, budowa, własności}
+Odkryte przez Rutherforda (1911). Jądro $^A_Z X$ składa się z $Z$ protonów i $N = A - Z$ neutronów (nukleonów) związanych krótkozasięgowymi, bardzo silnymi \textbf{oddziaływaniami jądrowymi} (niezależnymi od ładunku).
+\begin{itemize}
+    \item \textbf{Promień jądra:} gęstość materii jądrowej jest stała, a promień skaluje się jako $R = R_0 A^{1/3}$, gdzie $R_0 \approx 1{,}2\,\text{fm}$.
+    \item \textbf{Deficyt masy i energia wiązania:} masa jądra jest mniejsza od sumy mas swobodnych nukleonów o deficyt masy $\Delta m = Z m_p + (A-Z)m_n - m_{\text{jądra}}$. Energia wiązania $E_w = \Delta m c^2$, a energia wiązania na nukleon $E_w / A$ osiąga maksimum ($\approx 8{,}8\,\text{MeV}$) w okolicy żelaza ($^{56}\text{Fe}$).
+\end{itemize}
+
+\section{Modele jądra atomowego -- kroplowy, powłokowy}
+\begin{itemize}
+    \item \textbf{Model kroplowy (Bohra--Wheelera):} traktuje jądro jako nieściśliwą kroplę naładowanej cieczy nukleonowej (krótkozasięgowe przyciąganie sąsiadów + dalekozasięgowe odpychanie kulombowskie protonów). Prowadzi do półempirycznego wzoru Weizsäckera na energię wiązania i doskonale wyjaśnia proces \textbf{rozszczepienia jądra}.
+    \item \textbf{Model powłokowy (Goeppert-Mayer, Jensena):} zakłada, że nukleony poruszają się niezależnie w uśrednionym potencjale jądrowym z silnym sprzężeniem spin-orbita ($\mathbf{l}\cdot\mathbf{s}$). Odtwarza tzw. \textbf{liczby magiczne} ($2, 8, 20, 28, 50, 82, 126$), odpowiadające całkowicie zapełnionym powłokom i wyjątkowej stabilności jąder, a także wyjaśnia spiny i momenty magnetyczne jąder.
+\end{itemize}
+
+\section{Spontaniczne przemiany jądrowe -- rodzaje, teoria}
+Przemiany promieniotwórcze zachodzą samorzutnie w niestabilnych jądrach i podlegają wykładniczemu prawu rozpadu: $N(t) = N_0 e^{-\lambda t}$, gdzie czas połowicznego rozpadu $T_{1/2} = \frac{\ln 2}{\lambda}$.
+\begin{itemize}
+    \item \textbf{Rozpad $\alpha$:} emisja jądra helu $^4_2\text{He}$: $^A_Z X \to {}^{A-4}_{Z-2}Y + {}^4_2\text{He}$. Wyjaśniony przez Gamowa jako \textbf{efekt tunelowy} cząstki $\alpha$ przez barierę kulombowską jądra (prawo Geigera-Nuttalla).
+    \item \textbf{Rozpady $\beta$:} zachodzą na skutek oddziaływań słabych przy stałej liczbie masowej $A$:
+    \begin{itemize}
+        \item $\beta^-$: $n \to p + e^- + \bar{\nu}_e$ ($Z \to Z+1$),
+        \item $\beta^+$: $p \to n + e^+ + \nu_e$ ($Z \to Z-1$),
+        \item wychwyt elektronu (EC): $p + e^- \to n + \nu_e$ ($Z \to Z-1$).
+    \end{itemize}
+    Widmo energii elektronów $\beta$ jest ciągłe ze względu na podział energii między elektron i neutrino (hipoteza Pauliego, teoria Fermiego).
+    \item \textbf{Rozpad $\gamma$:} emisja wysokoenergetycznego fotonu przy przejściu jądra ze stanu wzbudzonego do podstawowego (bez zmiany $Z$ i $A$).
+\end{itemize}
+
+\section{Oddziaływanie promieniowania jądrowego z materią}
+\begin{itemize}
+    \item \textbf{Ciężkie cząstki naładowane ($\alpha$, protony):} tracą energię głównie na jonizację i wzbudzanie atomów ośrodka (wzór Bethego-Blocha). Mają prostoliniowy tor, bardzo dużą gęstość jonizacji i krótki, dobrze określony zasięg (z maksimum straty energii na końcu toru -- pik Bragga).
+    \item \textbf{Elektrony i pozytony ($\beta^\pm$):} oprócz strat jonizacyjnych silnie ulegają rozpraszaniu elastycznemu (zygzakowate tory) oraz emitują promieniowanie hamowania (\textit{Bremsstrahlung}), szczególnie w ośrodkach o dużym $Z$. Pozytony po wyhamowaniu ulegają anihilacji z elektronem (emisja dwóch kwantów $\gamma$ po $511\,\text{keV}$).
+    \item \textbf{Promieniowanie $\gamma$:} osłabiane wykładniczo $I(x) = I_0 e^{-\mu x}$ poprzez trzy główne procesy: \textbf{efekt fotoelektryczny} (dominuje przy małych energiach), \textbf{rozpraszanie Comptona} (energie pośrednie) oraz \textbf{tworzenie par $e^- e^+$} (powyżej progu $2m_e c^2 = 1{,}022\,\text{MeV}$).
+    \item \textbf{Neutrony:} elektrycznie obojętne, oddziałują bezpośrednio z jądrami atomowymi poprzez rozpraszanie sprężyste (spowalnianie / moderacja na lekkich jądrach, np. wodoru) oraz reakcje wychwytu jądrowego.
+\end{itemize}
+
+\section{Rozszczepienie jąder atomowych, energetyka jądrowa}
+\textbf{Rozszczepienie} to podział ciężkiego jądra (np. $^{235}\text{U}$, $^{239}\text{Pu}$) po pochłonięciu neutronu termicznego na dwa lżejsze fragmenty rozszczepienia, 2--3 neutrony wtórne oraz energię ($\approx 200\,\text{MeV}$ na jeden akt rozszczepienia, wynikającą ze wzrostu energii wiązania na nukleon).
+\begin{itemize}
+    \item \textbf{Reakcja łańcuchowa:} neutrony wtórne wywołują kolejne rozszczepienia. Warunkiem podtrzymania reakcji jest współczynnik powielania neutronów $k \ge 1$ (stan krytyczny $k=1$, nadkrytyczny $k>1$); wymaga przekroczenia masy krytycznej.
+    \item \textbf{Reaktor jądrowy:} umożliwia kontrolowaną reakcję łańcuchową ($k = 1$). Główne elementy: paliwo jądrowe (wzbogacony uran), \textbf{moderator} (spowalnia neutrony prędkie do termicznych -- np. woda, ciężka woda, grafit), \textbf{pręty regulacyjne} (pochłaniacze neutronów -- kadm, bor) oraz chłodziwo odbierające ciepło do turbin parowych.
+\end{itemize}
+
+% ==============================================================================
+% CZĘŚĆ II: FIZYKA TEORETYCZNA
+% ==============================================================================
+\partheader{II}{Lista pytań z fizyki teoretycznej}
+
+\section{Funkcja Lagrange'a i równania Lagrange'a na przykładzie oscylatora harmonicznego. Rozwiązania równania Lagrange'a}
+Dla układu zachowawczego o więzach holonomicznych funkcję Lagrange'a (lagranżjan) definiuje się jako różnicę energii kinetycznej $T$ i energii potencjalnej $V$:
+\begin{equation}
+\mathcal{L}(q, \dot{q}, t) = T - V.
+\end{equation}
+Zasada najmniejszego działania Hamiltona ($\delta S = \delta \int_{t_1}^{t_2} \mathcal{L}\,dt = 0$) prowadzi do równań Eulera-Lagrange'a:
+\begin{equation}
+\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}_i}\right) - \frac{\partial \mathcal{L}}{\partial q_i} = 0, \qquad i = 1, \dots, s.
+\end{equation}
+\textbf{Przykład (oscylator harmoniczny):} dla masy $m$ na sprężynie o stałej $k$ mamy $T = \frac{1}{2}m\dot{x}^2$ oraz $V = \frac{1}{2}kx^2$, więc $\mathcal{L}(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$. Równanie Lagrange'a daje:
+\begin{equation}
+m\ddot{x} + kx = 0 \implies \ddot{x} + \omega_0^2 x = 0 \quad \left(\omega_0 = \sqrt{\frac{k}{m}}\right), \qquad x(t) = A\cos(\omega_0 t + \phi).
+\end{equation}
+
+\section{Stopnie swobody, uogólnione położenia i prędkości na przykładzie swobodnego ruchu punktu materialnego po powierzchni kuli -- równania Lagrange'a}
+\textbf{Liczba stopni swobody} $s = 3N - k$ to minimalna liczba niezależnych współrzędnych (położeń uogólnionych $q_1, \dots, q_s$) jednoznacznie określających konfigurację układu $N$ punktów z $k$ więzami holonomicznymi; $\dot{q}_i$ to prędkości uogólnione.
+
+\textbf{Ruch po powierzchni sfery o promieniu $R$:} punkt ma $s = 3 - 1 = 2$ stopnie swobody ($x^2+y^2+z^2=R^2$). Wybieramy kąty sferyczne $\theta, \varphi$: $x = R\sin\theta\cos\varphi$, $y = R\sin\theta\sin\varphi$, $z = R\cos\theta$. Przy $V = 0$:
+\begin{equation}
+\mathcal{L}(\theta, \varphi, \dot{\theta}, \dot{\varphi}) = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2\right).
+\end{equation}
+Równania Lagrange'a (dla współrzędnej cyklicznej $\varphi$ oraz dla $\theta$):
+\begin{equation}
+\frac{d}{dt}\left(mR^2\sin^2\theta\,\dot{\varphi}\right) = 0 \implies L_z = \mathrm{const}, \qquad \ddot{\theta} - \sin\theta\cos\theta\,\dot{\varphi}^2 = 0.
+\end{equation}
+Torem ruchu swobodnego na sferze jest okrąg wielki (geodezyjna).
+
+\section{Funkcja Hamiltona i równania Hamiltona na przykładzie oscylatora harmonicznego. Rozwiązania równań Hamiltona}
+Definiując pędy uogólnione $p_i = \frac{\partial \mathcal{L}}{\partial \dot{q}_i}$ i stosując transformację Legendre'a, otrzymujemy \textbf{funkcję Hamiltona} (hamiltonian) oraz układ $2s$ równań kanonicznych Hamiltona:
+\begin{equation}
+\mathcal{H}(q, p, t) = \sum_{i=1}^{s} p_i \dot{q}_i - \mathcal{L}(q, \dot{q}, t), \qquad \dot{q}_i = \frac{\partial \mathcal{H}}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial \mathcal{H}}{\partial q_i}.
+\end{equation}
+\textbf{Oscylator harmoniczny:} z $p = m\dot{x}$ otrzymujemy $\mathcal{H}(x, p) = \frac{p^2}{2m} + \frac{1}{2}kx^2$. Równania Hamiltona $\dot{x} = \frac{p}{m}$ oraz $\dot{p} = -kx$ mają rozwiązania opisujące elipsy w przestrzeni fazowej:
+\begin{equation}
+x(t) = x_0 \cos(\omega_0 t) + \frac{p_0}{m\omega_0}\sin(\omega_0 t), \qquad p(t) = p_0 \cos(\omega_0 t) - m\omega_0 x_0 \sin(\omega_0 t).
+\end{equation}
+
+\section{Położenia i pędy uogólnione na przykładzie wahadła matematycznego -- równania Hamiltona; przybliżenie małych drgań}
+Dla wahadła matematycznego o masie $m$ i długości nici $l$ położeniem uogólnionym jest kąt odchylenia od pionu $\varphi$, a pędem uogólnionym (momentem pędu) $p_\varphi = \frac{\partial \mathcal{L}}{\partial \dot{\varphi}} = ml^2\dot{\varphi}$. Hamiltonian i równania ruchu mają postać:
+\begin{equation}
+\mathcal{H}(\varphi, p_\varphi) = \frac{p_\varphi^2}{2ml^2} + mgl(1 - \cos\varphi), \qquad \dot{\varphi} = \frac{p_\varphi}{ml^2}, \qquad \dot{p}_\varphi = -mgl\sin\varphi.
+\end{equation}
+\textbf{Przybliżenie małych drgań ($|\varphi| \ll 1$):} rozwijamy $\cos\varphi \approx 1 - \frac{\varphi^2}{2}$ (oraz $\sin\varphi \approx \varphi$), uzyskując $\mathcal{H} \approx \frac{p_\varphi^2}{2ml^2} + \frac{1}{2}mgl\varphi^2 \implies \ddot{\varphi} + \omega_0^2 \varphi = 0$ z częstością $\omega_0 = \sqrt{g/l}$.
+
+\section{Pojęcie ładunku próbnego i siła Lorentza -- ruch ładunku próbnego w stałym polu elektrycznym i magnetycznym}
+\textbf{Ładunek próbny} to wyidealizowany punktowy ładunek $q$ tak mały, że nie zaburza badanego pola zewnętrznego. Działa na niego \textbf{siła Lorentza}:
+\begin{equation}
+\mathbf{F} = q\left(\mathbf{E} + \mathbf{v} \times \mathbf{B}\right).
+\end{equation}
+\begin{itemize}
+    \item \textbf{Tylko pole $\mathbf{E}$ ($\mathbf{B}=0$):} ruch jednostajnie przyspieszony z $\mathbf{a} = \frac{q}{m}\mathbf{E}$ po paraboli (lub prostej).
+    \item \textbf{Tylko pole $\mathbf{B}$ ($\mathbf{E}=0$):} siła nie wykonuje pracy ($v = \mathrm{const}$); składowa $v_\parallel$ jest stała, a $v_\perp$ daje ruch po okręgu o promieniu $R = \frac{mv_\perp}{|q|B}$ z częstością cyklotronową $\omega_c = \frac{|q|B}{m}$ (torem jest \textbf{linia śrubowa}).
+    \item \textbf{Pola skrzyżowane ($\mathbf{E} \perp \mathbf{B}$):} złożenie ruchu kołowego oraz dryfu prostopadłego do obu pól z prędkością $\mathbf{v}_d = \frac{\mathbf{E} \times \mathbf{B}}{B^2}$ (tor trochoidalny / cykloidalny).
+\end{itemize}
+
+\section{Prawo Gaussa dla pola elektrycznego i magnetycznego (postać całkowa i różniczkowa). Prawo Coulomba jako konsekwencja prawa Gaussa}
+\begin{equation}
+\oint_S \mathbf{E}\cdot d\mathbf{S} = \frac{Q_{\text{wew}}}{\varepsilon_0} \iff \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}, \qquad \oint_S \mathbf{B}\cdot d\mathbf{S} = 0 \iff \nabla \cdot \mathbf{B} = 0.
+\end{equation}
+\textbf{Wyprowadzenie prawa Coulomba:} otaczamy ładunek punktowy $q$ koncentryczną sferą Gaussa o promieniu $r$. Z symetrii sferycznej $\oint_S \mathbf{E}\cdot d\mathbf{S} = E(r)\cdot 4\pi r^2 = \frac{q}{\varepsilon_0}$, skąd $\mathbf{E}(\mathbf{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{\mathbf{r}}$, a siła na ładunek próbny $q_0$ wynosi $\mathbf{F} = q_0\mathbf{E} = \frac{1}{4\pi\varepsilon_0}\frac{q q_0}{r^2}\hat{\mathbf{r}}$.
+
+\section{Prawo Faradaya (postać całkowa i różniczkowa); wzbudzanie siły elektromotorycznej w obwodach elektrycznych}
+Zmiana strumienia magnetycznego $\Phi_B = \int_S \mathbf{B}\cdot d\mathbf{S}$ przez powierzchnię rozpiętą na konturze $C$ indukuje siłę elektromotoryczną $\mathcal{E}$ (znak minus wyraża regułę Lenza):
+\begin{equation}
+\mathcal{E} = \oint_C \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi_B}{dt} = -\frac{d}{dt}\int_S \mathbf{B}\cdot d\mathbf{S} \iff \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}.
+\end{equation}
+SEM wzbudza się poprzez zmianę indukcji $\mathbf{B}(t)$ w czasie, zmianę powierzchni obwodu $S(t)$ (np. ruchomy pręt na szynach w polu magnetycznym) lub zmianę orientacji ramki w polu (prądnica: $\Phi_B(t) = NBS\cos(\omega t) \implies \mathcal{E}(t) = NBS\omega\sin(\omega t)$).
+
+\section{Prawo Ampere'a--Maxwella (postać całkowa i różniczkowa); proces ładowania kondensatora płaskiego prądem o stałym natężeniu}
+Maxwell uzupełnił prawo Ampere'a o \textbf{prąd przesunięcia} $I_d = \varepsilon_0 \frac{d\Phi_E}{dt}$:
+\begin{equation}
+\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0\left(I_{\text{przew}} + \varepsilon_0 \frac{d}{dt}\int_S \mathbf{E}\cdot d\mathbf{S}\right) \iff \nabla \times \mathbf{B} = \mu_0\mathbf{j} + \mu_0\varepsilon_0\frac{\partial \mathbf{E}}{\partial t}.
+\end{equation}
+\textbf{Ładowanie kondensatora płaskiego prądem $I = \mathrm{const}$:} między okładkami o polu $A = \pi R^2$ brak prądu przewodzenia ($I_{\text{przew}}=0$), lecz pole elektryczne rośnie jak $E(t) = \frac{Q(t)}{\varepsilon_0 A} = \frac{It}{\varepsilon_0 A}$. Dla współosiowego okręgu o promieniu $r \le R$ prąd przesunięcia wynosi $I_d = \varepsilon_0 \frac{d(E\pi r^2)}{dt} = I\frac{r^2}{R^2}$, skąd indukcja magnetyczna wewnątrz kondensatora $B(r) = \frac{\mu_0 I r}{2\pi R^2}$ (a dla $r > R$ wynosi $B(r) = \frac{\mu_0 I}{2\pi r}$).
+
+\section{Zasada zachowania ładunku jako konsekwencja równań Maxwella}
+Biorąc dywergencję obustronnie z równania Ampere'a--Maxwella i korzystając z tożsamości $\nabla \cdot (\nabla \times \mathbf{B}) \equiv 0$ oraz prawa Gaussa $\nabla \cdot \mathbf{E} = \rho/\varepsilon_0$:
+\begin{equation}
+0 = \nabla \cdot (\nabla \times \mathbf{B}) = \mu_0 \nabla \cdot \mathbf{j} + \mu_0 \varepsilon_0 \frac{\partial}{\partial t}\left(\frac{\rho}{\varepsilon_0}\right) \implies \frac{\partial \rho}{\partial t} + \nabla \cdot \mathbf{j} = 0.
+\end{equation}
+Otrzymane **równanie ciągłości** wyraża lokalną zasadę zachowania ładunku elektrycznego.
+
+\section{Płaskie fale elektromagnetyczne jako rozwiązania równań Maxwella w próżni}
+W próżni ($\rho = 0$, $\mathbf{j} = 0$) z równań Maxwella wyprowadzamy jednorodne równania falowe:
+\begin{equation}
+\nabla^2 \mathbf{E} - \mu_0\varepsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2} = 0, \qquad \nabla^2 \mathbf{B} - \mu_0\varepsilon_0 \frac{\partial^2 \mathbf{B}}{\partial t^2} = 0, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}.
+\end{equation}
+Rozwiązaniem jest poprzeczna fala płaska $\mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0 e^{i(\mathbf{k}\cdot\mathbf{r} - \omega t)}$, $\mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0 e^{i(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ ($\omega = ck$), w której wektory $\mathbf{E}$, $\mathbf{B}$ i $\mathbf{k}$ są wzajemnie prostopadłe i tworzą prawoskrętną trójkę, a $\mathbf{B}_0 = \frac{1}{c}(\hat{\mathbf{k}} \times \mathbf{E}_0)$.
+
+\section{Przykłady eksperymentów, które prowadziły do powstania teorii kwantowej; porównanie z fizyką klasyczną}
+\begin{enumerate}
+    \item \textbf{Promieniowanie ciała doskonale czarnego:} prawo klasyczne Rayleigha-Jeansa ($u \propto \nu^2 T$) prowadzi do katastrofy w nadfiolecie; eksperymentalne widmo z maksimum wyjaśnił Planck (1900), postulując kwantyzację energii $E_n = nh\nu$.
+    \item \textbf{Zjawisko fotoelektryczne:} klasycznie energia fotoelektronów powinna zależeć od natężenia światła; eksperyment pokazał istnienie częstości progowej $\nu_0 = W/h$, liniową zależność $E_{k,\max} = h\nu - W$ i brak opóźnienia czasowego (Einstein, 1905 -- fotony).
+    \item \textbf{Zjawisko Comptona:} klasycznie światło rozproszone na swobodnych elektronach nie powinno zmieniać długości fali; eksperymentalnie zaobserwowano przesunięcie $\Delta\lambda = \frac{h}{m_e c}(1-\cos\theta)$ wynikające ze zderzenia fotonu o pędzie $p = h/\lambda$ z elektronem.
+    \item \textbf{Widma liniowe atomów i doświadczenie Francka-Hertza:} zamiast ciągłego widma i niestabilności atomu według elektrodynamiki klasycznej, atomy wykazują dyskretne stacjonarne poziomy energetyczne.
+\end{enumerate}
+
+\section{Zasada nieoznaczoności w fizyce kwantowej: pęd--położenie, kąt--moment pędu, energia--czas; kiedy należy oczekiwać jej wystąpienia}
+Dla niekomutujących operatorów obserwabli ($[\hat{A}, \hat{B}] \neq 0$) zachodzi relacja Robertsona-Schrödingera $\Delta A \cdot \Delta B \ge \frac{1}{2}|\langle [\hat{A}, \hat{B}] \rangle|$:
+\begin{equation}
+\Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}, \qquad \Delta\varphi \cdot \Delta L_z \ge \frac{\hbar}{2}, \qquad \Delta E \cdot \Delta t \ge \frac{\hbar}{2},
+\end{equation}
+gdzie w relacji energia--czas $\Delta t$ oznacza charakterystyczny czas zmiany obserwabli (lub czas życia stanu wzbudzonego $\tau$, dający naturalną szerokość linii $\Gamma \ge \hbar/(2\tau)$). Zasady nieoznaczoności należy oczekiwać przy jednoczesnym pomiarze pary niekomutujących wielkości fizycznych w skali kwantowej (gdy działanie jest porównywalne z $\hbar$).
+
+\section{Efekt tunelowy: stacjonarne rozwiązanie równania Schrödingera dla prostokątnej bariery potencjału ($E < V_0$); przykład zjawiska fizycznego}
+Dla cząstki o energii $E < V_0$ padającej na barierę $V(x) = V_0$ dla $0 \le x \le a$ ($k = \sqrt{2mE}/\hbar$, $\kappa = \sqrt{2m(V_0-E)}/\hbar$) rozwiązania stacjonarnego równania Schrödingera $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$ mają postać:
+\[
+\psi_I = A e^{ikx} + B e^{-ikx} \ (x<0), \quad \psi_{II} = C e^{-\kappa x} + D e^{\kappa x} \ (0\le x\le a), \quad \psi_{III} = F e^{ikx} \ (x>a).
+\]
+Z ciągłości $\psi$ i $\psi'$ na brzegach $x=0, a$ otrzymujemy niezerowy współczynnik transmisji:
+\begin{equation}
+T = \left|\frac{F}{A}\right|^2 = \left[1 + \frac{V_0^2 \sinh^2(\kappa a)}{4E(V_0 - E)}\right]^{-1} \xrightarrow{\kappa a \gg 1} \frac{16E(V_0 - E)}{V_0^2} e^{-2\kappa a} > 0.
+\end{equation}
+\textbf{Przykłady:} rozpad $\alpha$ jąder atomowych (teoria Gamowa), skaningowy mikroskop tunelowy (STM), emisja polowa elektronów, fuzja jądrowa w gwiazdach.
+
+\section{Równanie Schrödingera dla cząstki kwantowej: zachowanie się swobodnej cząstki kwantowej}
+Równanie Schrödingera: $i\hbar\frac{\partial \Psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\nabla^2 + V\right)\Psi$. Dla cząstki swobodnej ($V=0$) rozwiązaniami o określonym pędzie $\mathbf{p} = \hbar\mathbf{k}$ są fale płaskie $\Psi_{\mathbf{k}}(\mathbf{r}, t) = A e^{i(\mathbf{k}\cdot\mathbf{r} - \omega t)}$ z relacją dyspersji $\omega(k) = \frac{\hbar k^2}{2m}$. Zlokalizowaną cząstkę opisuje \textbf{paczka falowa} (superpozycja fal płaskich), której środek porusza się z prędkością grupową $v_g = \frac{d\omega}{dk} = \frac{\hbar k}{m} = \frac{p}{m}$, a sama paczka ulega w czasie **rozmywaniu** ($\Delta x(t)$ rośnie wskutek dyspersji).
+
+\section{Funkcje falowe układów cząstek kwantowych i równanie Schrödingera: bozony i fermiony oraz ich przykłady}
+Zgodnie z postulatem symetryzacji funkcja falowa układu cząstek identycznych przy zamianie dowolnej pary cząstek jest symetryczna lub antysymetryczna: $\Psi(\dots, \xi_i, \dots, \xi_j, \dots) = \pm \Psi(\dots, \xi_j, \dots, \xi_i, \dots)$.
+\begin{itemize}
+    \item \textbf{Bozony (znak $+$, spin całkowity $s = 0, 1, 2, \dots$):} podlegają statystyce Bosego-Einsteina; dowolna liczba bozonów może zajmować ten sam stan kwantowy (kondensacja Bosego-Einsteina). \textit{Przykłady:} foton, gluony, bozony $W^\pm, Z^0$, bozon Higgsa, mezon $\pi$, jądro $^4\text{He}$.
+    \item \textbf{Fermiony (znak $-$, spin połówkowy $s = 1/2, 3/2, \dots$):} podlegają statystyce Fermiego-Diraca oraz \textbf{zakazowi Pauliego} (dwa identyczne fermiony nie mogą znajdować się w tym samym stanie kwantowym). \textit{Przykłady:} elektron, pozyton, proton, neutron, neutrina, kwarki, atom $^3\text{He}$.
+\end{itemize}
+
+\section{Sposób opisu stanu układu cząstek w termodynamice; pierwsza i druga zasada termodynamiki}
+Stan makroskopowy układu w równowadze opisują parametry stanu (ekstensywne: $V, U, n, S$; intensywne: $p, T, \mu$) powiązane równaniem stanu $f(p, V, T) = 0$.
+\begin{itemize}
+    \item \textbf{I zasada termodynamiki:} zasada zachowania energii: $dU = \delta Q - \delta W$ (gdzie $U$ jest funkcją stanu, a $\delta Q, \delta W$ zależą od drogi przemiany).
+    \item \textbf{II zasada termodynamiki:} określa kierunek procesów samorzutnych (sformułowania Kelvina-Plancka oraz Clausiusa) i wprowadza funkcję stanu -- \textbf{entropię} $S$, spełniającą nierówność Clausiusa $dS \ge \frac{\delta Q}{T}$ (dla układu izolowanego $dS \ge 0$).
+\end{itemize}
+
+\section{Rozkład kanoniczny układu cząstek klasycznych -- sytuacja fizyczna i związek z wielkościami makroskopowymi}
+\textbf{Rozkład kanoniczny Gibbsa} opisuje układ o stałej objętości $V$ i liczbie cząstek $N$ pozostający w równowadze termicznej z termostatem o temperaturze $T$ (wymiana energii przy stałym $N, V$). Gęstość prawdopodobieństwa w przestrzeni fazowej wynosi:
+\begin{equation}
+\rho(q, p) = \frac{1}{Z}\exp\left(-\beta H(q, p)\right), \qquad Z(T, V, N) = \frac{1}{N!\,h^{3N}}\int \exp\left(-\beta H(q, p)\right)d^{3N}q\,d^{3N}p,
+\end{equation}
+gdzie $\beta = (k_B T)^{-1}$, a $Z$ to kanoniczna suma statystyczna. Związek z termodynamiką ustanawia \textbf{energia swobodna Helmholtza} $F = -k_B T \ln Z$, z której wyznaczamy:
+\begin{equation}
+U = -\frac{\partial \ln Z}{\partial \beta}, \qquad S = -\left(\frac{\partial F}{\partial T}\right)_{V,N}, \qquad p = -\left(\frac{\partial F}{\partial V}\right)_{T,N}, \qquad \mu = \left(\frac{\partial F}{\partial N}\right)_{T,V}.
+\end{equation}
+
+% ==============================================================================
+% CZĘŚĆ III: EKONOFIZYKA
+% ==============================================================================
+\partheader{III}{Lista pytań z ekonofizyki}
+
+\section{Zasady konstrukcji i analiza portfela papierów wartościowych}
+W ekonofizyce portfel inwestycyjny traktuje się jako układ złożony zbudowany z $N$ aktywów o wektorze wag $w = (w_1, w_2, \dots, w_N)^T$ spełniającym warunek budżetowy:
+\begin{equation}
+\sum_{i=1}^{N} w_i = w^T \mathbf{1} = 1,
+\end{equation}
+gdzie $w_i < 0$ oznacza krótką sprzedaż, a $w_i \ge 0$ portfel długich pozycji.
+
+\subsection*{Stopy zwrotu i podstawowe parametry portfela}
+Dla ceny $S_i(t)$ w chwili $t$ definiujemy prostą i logarytmiczną stopę zwrotu na horyzoncie $\Delta t$:
+\begin{equation}
+r_i(t, \Delta t) = \frac{S_i(t+\Delta t) - S_i(t)}{S_i(t)}, \qquad R_i(t, \Delta t) = \ln \frac{S_i(t+\Delta t)}{S_i(t)} = \ln S_i(t+\Delta t) - \ln S_i(t).
+\end{equation}
+Oczekiwana stopa zwrotu portfela $\mu_p = \mathbb{E}[r_p]$ oraz wariancja (ryzyko) portfela $\sigma_p^2 = \mathrm{Var}(r_p)$ wynoszą:
+\begin{equation}
+\mu_p = \sum_{i=1}^{N} w_i \mu_i = w^T \mu, \qquad \sigma_p^2 = \sum_{i=1}^{N}\sum_{j=1}^{N} w_i w_j C_{ij} = w^T C w,
+\end{equation}
+gdzie $C_{ij} = \mathbb{E}[(r_i - \mu_i)(r_j - \mu_j)] = \rho_{ij}\sigma_i\sigma_j$ jest symetryczną, nieujemnie określoną macierzą kowariancji.
+
+\subsection*{Dywersyfikacja ryzyka i interpretacja fizyczna}
+Rozpisując wariancję na część diagonalną i pozadiagonalną, przy równym podziale kapitału ($w_i = 1/N$) otrzymujemy:
+\begin{equation}
+\sigma_p^2 = \sum_{i=1}^{N} w_i^2 \sigma_i^2 + \sum_{i \neq j} w_i w_j C_{ij} = \frac{1}{N}\overline{\sigma}^2 + \left(1 - \frac{1}{N}\right)\overline{C}_{ij} \xrightarrow{N \to \infty} \overline{C}_{ij}.
+\end{equation}
+Dywersyfikacja eliminuje ryzyko niesystematyczne (specyficzne), lecz pozostawia ryzyko systematyczne (rynkowe) $\overline{C}_{ij}$. Fizycznie odpowiada to poszukiwaniu stanów o zadanej energii $\mu_p$ i minimalnych fluktuacjach w układzie ze sprzężeniami $C_{ij}$. Dla dwóch aktywów o $\sigma_1=\sigma_2=\sigma$ i $w_1=w_2=1/2$: $\sigma_p = \sigma\sqrt{(1+\rho)/2}$ (dla $\rho=-1$ ryzyko spada do zera).
+
+\section{Portfel najmniejszego ryzyka a portfel optymalny}
+Na płaszczyźnie $(\sigma_p, \mu_p)$ zbiór portfeli o minimalnym ryzyku dla zadanego oczekiwanego zwrotu tworzy \textbf{efektywną granicę} Markowitza.
+
+\subsection*{Portfel globalnie najmniejszego ryzyka (GMV)}
+Minimalizując funkcjonał Lagrange'a $\mathcal{L}(w, \lambda) = \frac{1}{2}w^T C w - \lambda(w^T\mathbf{1} - 1)$ bez więzu na $\mu_p$, otrzymujemy $Cw - \lambda\mathbf{1} = 0$, co po uwzględnieniu normalizacji daje wagi, wariancję i zwrot portfela GMV:
+\begin{equation}
+w_{\text{GMV}} = \frac{C^{-1}\mathbf{1}}{\mathbf{1}^T C^{-1}\mathbf{1}}, \qquad \sigma_{\text{GMV}}^2 = \frac{1}{\mathbf{1}^T C^{-1}\mathbf{1}}, \qquad \mu_{\text{GMV}} = \frac{\mathbf{1}^T C^{-1}\mu}{\mathbf{1}^T C^{-1}\mathbf{1}}.
+\end{equation}
+Wagi $w_{\text{GMV}}$ nie zależą od obarczonego dużym błędem estymacji wektora $\mu$, co zapewnia ich większą stabilność.
+
+\subsection*{Portfel optymalny i linia rynku kapitałowego (CML)}
+\begin{itemize}
+    \item \textbf{Bez aktywa wolnego od ryzyka:} portfel optymalny maksymalizuje funkcję użyteczności inwestora $U(w) = \mu_p - \frac{\gamma}{2}\sigma_p^2$ ($\gamma > 0$ -- awersja do ryzyka). Fizycznie odpowiada to minimalizacji energii swobodnej $H(w) = \frac{1}{2}w^T C w - T_{\text{eff}}w^T\mu$ w temperaturze efektywnej $T_{\text{eff}} = 1/\gamma$ (w granicy $T_{\text{eff}} \to 0$ otrzymujemy stan podstawowy GMV).
+    \item \textbf{Z aktywem wolnym od ryzyka ($r_f, \sigma_f=0$):} łącząc aktywo wolne od ryzyka (udział $1-\alpha$) z portfelem ryzykownym (udział $\alpha$), otrzymujemy linię rynku kapitałowego (CML):
+    \begin{equation}
+    \mu_c = r_f + \frac{\mu_p - r_f}{\sigma_p}\sigma_c = r_f + S_p \sigma_c, \qquad w_{\text{opt}} = \frac{C^{-1}(\mu - r_f\mathbf{1})}{\mathbf{1}^T C^{-1}(\mu - r_f\mathbf{1})},
+    \end{equation}
+    gdzie $S_p = \frac{\mu_p - r_f}{\sigma_p}$ to \textbf{współczynnik Sharpe'a}, maksymalizowany przez portfel styczny $w_{\text{opt}}$ (twierdzenie o separacji Tobina).
+\end{itemize}
+
+\section{Korelacje między notowaniami, zwrotami i taksonomia portfela papierów wartościowych}
+Notowania $S_i(t)$ są niestacjonarne, dlatego korelacje między cenami są pozorne (wynikają ze wspólnych trendów). Analizuje się stacjonarne logarytmiczne stopy zwrotu $R_i(t)$ za pomocą współczynnika Pearsona:
+\begin{equation}
+\rho_{ij} = \frac{\langle R_i R_j \rangle - \langle R_i \rangle \langle R_j \rangle}{\sigma_i \sigma_j} = \frac{C_{ij}}{\sigma_i \sigma_j} \in [-1, 1].
+\end{equation}
+Własności empiryczne: \textbf{efekt Eppsa} (spadek $\rho_{ij}(\Delta t)$ dla krótkich skal czasowych z powodu asynchroniczności transakcji) oraz gwałtowny wzrost korelacji podczas kryzysów.
+
+\subsection*{Teoria macierzy losowych (RMT) i taksonomia grafowa}
+Dla $N$ nieskorelowanych szeregów gaussowskich o długości $T$ ($Q = T/N \ge 1$) widmo macierzy korelacji opisuje \textbf{rozkład Marčenki-Pastura}:
+\begin{equation}
+\rho_{\text{MP}}(\lambda) = \frac{Q}{2\pi}\frac{\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{\lambda}, \qquad \lambda_{\pm} = \left(1 \pm \frac{1}{\sqrt{Q}}\right)^2.
+\end{equation}
+Wartości własne w przedziale $[\lambda_-, \lambda_+]$ stanowią szum statystyczny, $\lambda_{\max} \gg \lambda_+$ odpowiada \textbf{modowi rynkowemu}, a kilka wartości powyżej $\lambda_+$ reprezentuje sektory gospodarcze.
+
+Przekształcając korelację w metrykę odległości $d_{ij} = \sqrt{2(1 - \rho_{ij})} \in [0, 2]$ (Mantegna), konstruuje się \textbf{minimalne drzewo rozpinające (MST)} o $N-1$ krawędziach (ujawniające strukturę sektorową i węzły centralne) oraz jego rozszerzenie zachowujące planarność -- \textbf{planarny graf maksymalnie filtrowany (PMFG)} o $3(N-2)$ krawędziach.
+
+\section{Krachy finansowe jako przejścia fazowe i ich opis ilościowy. Metody przewidywania i badania krachów}
+Krach finansowy wykazuje analogię do krytycznego przejścia fazowego w układach oddziałujących agentów (np. model Isinga, perkolacja Cont-Bouchauda): dodatnie sprzężenia zwrotne i zachowania stadne (\textit{herding}) prowadzą do rozbieżności długości korelacji i przejścia w reżim jednostronnej podaży.
+
+Ilościowo krachy opisuje się poprzez analizę obsunięć kapitału (\textit{drawdowns}, zjawiska odstające typu \textit{dragon kings}), teorię wartości ekstremalnych (EVT -- rozkład Pareto dla VaR i ES) oraz \textbf{model log-periodycznego prawa potęgowego (LPPL)} Sornette'a dla baniek spekulacyjnych ($t < t_c$):
+\begin{equation}
+\ln S(t) \approx A + B(t_c - t)^m + C(t_c - t)^m \cos\left[\omega \ln(t_c - t) + \phi\right], \qquad m \in (0, 1), \ B < 0.
+\end{equation}
+\textbf{Metody badania i wczesnego ostrzegania:} kalibracja LPPL w ruchomych oknach czasowych (wskaźnik \textit{DS LPPL Confidence}), wskaźniki wczesnego ostrzegania (\textbf{EWS}) oparte na krytycznym spowolnieniu (wzrost autokorelacji, wariancji i średniej korelacji przed bifurkacją) oraz sieciowa analiza ryzyka systemowego.
+
+\section{Statystyczne własności rozkładów zwrotów na rynkach finansowych}
+Uniwersalne własności empiryczne finansowych szeregów czasowych (\textit{stylized facts}) odbiegają od rozkładu normalnego Gaussa $p_N(R) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(R-\mu)^2}{2\sigma^2}\right)$:
+\begin{itemize}
+    \item \textbf{Grube ogony (\textit{fat tails}):} potęgowy zanik dystrybuanty dopełniającej $P(|R| > x) \sim x^{-\alpha}$ dla $x \gg 1$, z wykładnikiem $\alpha \approx 3\text{--}5$ (tzw. \textit{inverse cubic law} dla $\alpha \approx 3$); fizyczna analogia do anomalnej dyfuzji (lotów Lévy'ego).
+    \item \textbf{Leptokurtyczność i skośność:} dodatnia kurtoza nadwyżkowa $\kappa = \frac{\mathbb{E}[(R-\mu)^4]}{\sigma^4} - 3 > 0$ oraz ujemna skośność $\gamma_1 < 0$ (gwałtowniejsze spadki niż wzrosty).
+    \item \textbf{Brak liniowej autokorelacji zwrotów} ($\mathrm{Corr}(R(t), R(t+\tau)) \approx 0$ poza bardzo krótką skalą mikrostrukturalną), przy jednoczesnym \textbf{grupowaniu zmienności} (powolny, potęgowy zanik autokorelacji $|R(t)|$ oraz $R^2(t)$).
+    \item \textbf{Agregacyjna normalność} (zbieżność do rozkładu Gaussa wraz z wydłużaniem horyzontu $\Delta t$) oraz \textbf{efekt dźwigni} (ujemna korelacja między bieżącymi zwrotami a przyszłą zmiennością).
+\end{itemize}
+
+\section{Modelowanie rozkładów zwrotów: modele AR, MA i ARMA. Związek z rozkładami Gaussa}
+Dla stacjonarnego szeregu $\{X_t\}$ oraz białego szumu $\{\epsilon_t\}$ ($\mathbb{E}[\epsilon_t]=0$, $\mathrm{Var}(\epsilon_t)=\sigma_\epsilon^2$):
+\begin{align}
+\mathrm{AR}(p): \quad X_t &= \sum_{i=1}^{p} \phi_i X_{t-i} + \epsilon_t \qquad (\text{dla } \mathrm{AR}(1)\text{: stacjonarność } |\phi|<1, \ \mathrm{Var}(X_t) = \frac{\sigma_\epsilon^2}{1-\phi^2}), \\
+\mathrm{MA}(q): \quad X_t &= \epsilon_t + \sum_{j=1}^{q} \theta_j \epsilon_{t-j}, \\
+\mathrm{ARMA}(p, q): \quad X_t &= \sum_{i=1}^{p} \phi_i X_{t-i} + \epsilon_t + \sum_{j=1}^{q} \theta_j \epsilon_{t-j} \iff \Phi(B)X_t = \Theta(B)\epsilon_t.
+\end{align}
+\textbf{Związek z rozkładami Gaussa:} zgodnie z twierdzeniem Wolda stacjonarny proces $\mathrm{ARMA}(p,q)$ ma reprezentację liniową $X_t = \sum_{k=0}^{\infty}\psi_k \epsilon_{t-k}$. Przy gaussowskim białym szumie $\epsilon_t \sim \mathcal{N}(0, \sigma_\epsilon^2)$ cały proces jest gaussowski ($\kappa = 0$, brak grubych ogonów) i ma stałą wariancję warunkową $\mathrm{Var}(X_t \mid \mathcal{F}_{t-1}) = \sigma_\epsilon^2 = \mathrm{const}$ (homoskedastyczność), przez co nie odtwarza grupowania zmienności.
+
+\section{Procesy stochastyczne ARCH i GARCH jako modele finansowych szeregów czasowych}
+Dla innowacji $a_t = r_t - \mu_t = \sigma_t \epsilon_t$, gdzie $\epsilon_t \sim \mathrm{i.i.d.}(0, 1)$, zmienna w czasie wariancja warunkowa $\sigma_t^2 = \mathrm{Var}(a_t \mid \mathcal{F}_{t-1})$ opisywana jest równaniami:
+\begin{align}
+\mathrm{ARCH}(q): \quad \sigma_t^2 &= \omega + \sum_{i=1}^{q} \alpha_i a_{t-i}^2, \\
+\mathrm{GARCH}(p, q): \quad \sigma_t^2 &= \omega + \sum_{i=1}^{q} \alpha_i a_{t-i}^2 + \sum_{j=1}^{p} \beta_j \sigma_{t-j}^2 \qquad (\omega > 0, \ \alpha_i, \beta_j \ge 0).
+\end{align}
+Dla najczęściej stosowanego modelu $\mathrm{GARCH}(1, 1)$ ($\sigma_t^2 = \omega + \alpha_1 a_{t-1}^2 + \beta_1 \sigma_{t-1}^2$) warunkiem słabej stacjonarności jest $\alpha_1 + \beta_1 < 1$, a bezwarunkowa wariancja i kurtoza nadwyżkowa (nawet dla szumu gaussowskiego $\epsilon_t \sim \mathcal{N}(0, 1)$) wynoszą:
+\begin{equation}
+\sigma^2 = \mathbb{E}[a_t^2] = \frac{\omega}{1 - \alpha_1 - \beta_1}, \qquad \kappa = \frac{6\alpha_1^2}{1 - 3\alpha_1^2 - 2\alpha_1\beta_1 - \beta_1^2} > 0.
+\end{equation}
+Symetryczny GARCH nie oddaje efektu dźwigni -- w tym celu stosuje się asymetryczne rozszerzenia \textbf{EGARCH} oraz \textbf{GJR-GARCH}.
+
+\section{Skalowanie w systemach finansowych: fraktalna i multifraktalna struktura czasowych szeregów finansowych}
+Proces stochastyczny $X(t)$ wykazuje statystyczne \textbf{samopowinowactwo}, jeśli $X(ct) \stackrel{d}{=} c^H X(t)$ dla $c > 0$, gdzie $H \in (0, 1)$ to \textbf{wykładnik Hursta} (wzorcowym modelem jest ułamkowy ruch Browna, fBm):
+\begin{itemize}
+    \item $H = 1/2$: brak korelacji przyrostów (zwykły ruch Browna / błądzenie losowe),
+    \item $1/2 < H < 1$: trwałość (pamięć długa, dodatnia autokorelacja przyrostów $C(\tau) \sim \tau^{2H-2}$),
+    \item $0 < H < 1/2$: antytrwałość (częste zmiany kierunku ruchu, ujemna autokorelacja przyrostów).
+\end{itemize}
+W \textbf{strukturze multifraktalnej} różne rzędy momentów $q \in \mathbb{R}$ funkcji fluktuacji na skali $s$ skalują się z uogólnionym wykładnikiem Hursta $h(q)$: $F_q(s) \sim s^{h(q)}$ (dla monofraktala $h(q) = H = \mathrm{const}$, dla multifraktala $h(q)$ jest malejącą funkcją $q$). Poprzez transformację Legendre'a wyznacza się wykładnik masy $\tau(q) = q h(q) - 1$ oraz spektrum osobliwości $f(\alpha)$:
+\begin{equation}
+\alpha = \frac{d\tau(q)}{dq}, \qquad f(\alpha) = q\alpha - \tau(q),
+\end{equation}
+gdzie szerokość spektrum $\Delta\alpha = \alpha_{\max} - \alpha_{\min}$ mierzy stopień multifraktalności (wyznaczany metodami \textbf{MF-DFA} oraz \textbf{MF-DMA}, analogia do kaskady energetycznej w turbulencji).
+
+\vspace{0.4cm}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model / Proces} & \textbf{Grube ogony} & \textbf{Grupowanie zmienności} & \textbf{Pamięć długa} & \textbf{Efekt dźwigni} \\
+\midrule
+Geometryczny ruch Browna & Nie & Nie & Nie & Nie \\
+$\mathrm{ARMA}(p, q)$ (szum Gaussa) & Nie & Nie & Nie & Nie \\
+$\mathrm{ARCH}(q)$ / $\mathrm{GARCH}(p, q)$ & Tak & Tak & Krótka/średnia & Nie \\
+EGARCH / GJR-GARCH & Tak & Tak & Krótka/średnia & Tak \\
+Ułamkowy ruch Browna (fBm) & Nie & Nie & Tak ($H \neq 1/2$) & Nie \\
+Procesy multifraktalne (MMAR / MSM) & Tak & Tak & Tak (wieloskalowa) & Opcjonalnie \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
