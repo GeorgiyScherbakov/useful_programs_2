@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budowa strony HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Budowa i podstawowe elementy strony HTML</h1>
+
+    <p>
+        Język HTML (HyperText Markup Language) służy do opisu struktury dokumentów hipertekstowych wyświetlanych w przeglądarkach internetowych. Każdy poprawny dokument HTML zaczyna się od deklaracji typu dokumentu <code>&lt;!DOCTYPE html&gt;</code>, po której następuje główny element <code>&lt;html&gt;</code> podzielony na dwie główne sekcje: nagłówkową oraz treść właściwą.
+    </p>
+
+    <p>
+        Sekcja <code>&lt;head&gt;</code> zawiera metadane niewidoczne bezpośrednio na stronie, takie jak kodowanie znaków, tytuł karty przeglądarki czy odwołania do arkuszy stylów CSS. Z kolei sekcja <code>&lt;body&gt;</code> obejmuje wszystkie elementy prezentowane użytkownikowi na ekranie, w tym tekst, tabele oraz obrazy osadzane za pomocą znacznika <code>&lt;img&gt;</code>.
+    </p>
+
+    <h2>Podstawowe elementy dokumentu HTML</h2>
+    <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> – deklaracja informująca przeglądarkę, że dokument jest napisany w standardzie HTML5.</li>
+        <li><code>&lt;html&gt;</code> – główny znacznik korzenia (root) obejmujący całą zawartość strony.</li>
+        <li><code>&lt;head&gt;</code> – sekcja nagłówkowa przechowująca metadane, tytuł strony oraz podłączone arkusze stylów.</li>
+        <li><code>&lt;body&gt;</code> – właściwa część dokumentu zawierająca tekst, nagłówki, listy, tabele, obrazy oraz odnośniki.</li>
+    </ul>
+
+    <h2>Zestawienie wybranych znaczników HTML</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Znacznik</th>
+                <th>Nazwa</th>
+                <th>Przeznaczenie</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;h1&gt;</code></td>
+                <td>Nagłówek pierwszego poziomu</td>
+                <td>Określa główny tytuł strony lub najważniejszej sekcji dokumentu.</td>
+            </tr>
+            <tr>
+                <td><code>&lt;p&gt;</code></td>
+                <td>Akapit (paragraf)</td>
+                <td>Służy do grupowania bloków tekstu w logiczne akapity.</td>
+            </tr>
+            <tr>
+                <td><code>&lt;a&gt;</code></td>
+                <td>Hiperłącze (kotwica)</td>
+                <td>Tworzy odnośnik prowadzący do innej strony internetowej, pliku lub fragmentu dokumentu za pomocą atrybutu <code>href</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Przykład osadzenia grafiki (<code>&lt;img&gt;</code>)</h2>
+    <figure>
+        <img src="images/obraz.jpg" alt="Mem Neuron activation" width="360">
+        <figcaption>Grafika osadzona na stronie za pomocą znacznika <code>&lt;img&gt;</code>.</figcaption>
+    </figure>
+
+    <p>
+        Więcej szczegółowych informacji oraz pełną specyfikację języka można znaleźć w 
+        <a href="https://developer.mozilla.org/pl/docs/Web/HTML" target="_blank" rel="noopener noreferrer">dokumentacji HTML w MDN</a>.
+    </p>
+
+</body>
+</html>
